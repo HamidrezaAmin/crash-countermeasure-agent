@@ -110,7 +110,7 @@ def _fixes():
     change = pd.to_numeric(found[0]) / 100 * found[1].map({"reduction": -1, "increase": 1})
     table["comparison_change"] = change
     table["cmf"] = (table["cmf"] / (1 + change.fillna(0))).round(3)
-    return table
+    return table[~table["fix"].str.startswith("Presence of", na=False)].reset_index(drop=True)      # a driveway is a fact, not a fix
 
 
 def _select(found, crash_type):
@@ -166,8 +166,13 @@ def signal_change(cmf_id):
         if before.startswith("one-roadway"):      # the other road is changed, and it has the weaker signal
             start = {"protected/permissive": "permissive", "protected": "protected/permissive"}.get(start)
         return start, _phase(after)
-    if " to " in name and _phase(name):
-        before, after = name.split(" to ", 1)
+    if str(s["prior_condition"]).lower().startswith("split approach"):      # each direction has its own green phase
+        return "split phases", "other phases"
+    if name.startswith(("change left-turn phase to protected", "provide protected left-turn phase")):
+        return "permissive", "protected"
+    word = " with " if name.startswith("replace") else " to "
+    if word in name and _phase(name):
+        before, after = name.split(word, 1)
         if _phase(before) and _phase(after):
             return _phase(before), _phase(after)
     return None, None
@@ -194,6 +199,44 @@ def contrary_studies(cmf_id, crash_type):
                    "strongest": [{"cmf_id": s.cmf_id, "cmf": s.cmf, "stars": s.stars, "state": s.state, "year": s.study_year,
                                   "signal_before": signal_change(s.cmf_id)[0], "signal_after": signal_change(s.cmf_id)[1]}
                                  for s in against.head(2).itertuples()]})
+
+
+def _family(fix):
+    """The database has several names for red-light cameras. This function gives them one name."""
+    return "red-light cameras" if fix.lower().startswith("install red-light camera") else fix
+
+
+@lru_cache(maxsize=512)
+def _other_effects(cmf_id, crash_type):
+    """The best result of the same fix for each OTHER crash type, and for all crashes together (3 or more stars).
+
+    A result from the same study is preferred, then a result for all severities, then the number of stars.
+    """
+    s, table, change = _study(cmf_id), _fixes(), signal_change(cmf_id)
+    table = table[table["control"].eq("Signalized") & table["stars"].ge(3) & table["crash_type"].isin([t for t in CRASH_TYPES if t != crash_type])]
+    same = [signal_change(i) == change for i in table["cmf_id"]] if change[0] else table["fix"].map(_family).eq(_family(s["fix"]))
+    table = table[same].copy()
+    table["same_study"], table["all_severities"] = table["study"].eq(s["study"]), table["severity"].eq("All")
+    table = table.sort_values(["same_study", "all_severities", "stars", "cmf_id"], ascending=[False, False, False, True])
+    return table.drop_duplicates("crash_type")
+
+
+def side_effects(cmf_id, latitude, longitude, crash_type, radius_m=60):
+    """What the same fix does to other crash types. For increases, the function also calculates crashes per year at this place.
+
+    Reductions are shown only from the same study and without a number per year, so that nobody adds them to the benefit.
+    An increase of less than 3% is not reported, because it is close to no effect.
+    """
+    found = _near(float(latitude), float(longitude), float(radius_m))
+    more, fewer = [], []
+    for o in _other_effects(int(cmf_id), crash_type).sort_values("cmf", ascending=False).itertuples():
+        row = {"crash_type": "All crashes together" if o.crash_type == "All" else o.crash_type, "cmf_id": o.cmf_id, "cmf": o.cmf, "stars": o.stars, "same_study": o.same_study}
+        if o.cmf >= 1.03:
+            rate = len(_select(found, o.crash_type)) / _years()
+            more.append({**row, "added_per_year_here": round(rate * (o.cmf - 1), 1)})
+        elif o.cmf < 1 and o.same_study:
+            fewer.append(row)
+    return _plain({"more_crashes": more, "fewer_crashes": fewer, "note": "'All crashes together' contains the other types. Do not add the numbers."})
 
 
 def _notes(s, found):
@@ -428,6 +471,7 @@ def estimate_benefit(cmf_id, latitude, longitude, crash_type, radius_m=60):
     if pd.notna(s["std_error"]):
         result["avoided_low"] = round(rate * (1 - (s["cmf"] + 1.96 * s["std_error"])), 1)
         result["avoided_high"] = round(rate * (1 - max(s["cmf"] - 1.96 * s["std_error"], 0)), 1)
+    result["effects_on_other_crashes"] = side_effects(cmf_id, latitude, longitude, crash_type, radius_m)
     result["notes"] = fit["notes"]
     result["caution"] = ("This place has unusually many crashes, and such places often have fewer crashes later without any change. "
                          "So the real benefit is probably smaller.")
@@ -464,7 +508,7 @@ TOOLS = [
     _tool("read_study", "Read one published result in full, including the situation before the change and the method.", cmf_id=_ID),
     _tool("check_fit", "Compare one study with this place. A result of 'reject' means that you must not recommend it. It also shows the strongest studies of the same change that did NOT find fewer crashes. Read those studies before you recommend the fix.",
           cmf_id=_ID, latitude=_LAT, longitude=_LON, crash_type=_TYPE, radius_m=_RADIUS),
-    _tool("estimate_benefit", "Calculate the crashes avoided per year for a study that fits. Never calculate this yourself.",
+    _tool("estimate_benefit", "Calculate the crashes avoided per year for a study that fits. It also shows what the same fix does to other crash types and to all crashes together. Never calculate this yourself.",
           cmf_id=_ID, latitude=_LAT, longitude=_LON, crash_type=_TYPE, radius_m=_RADIUS),
     _tool("ask_engineer", "Ask a traffic engineer about a fact that is not in the data, for example how the left-turn signal works today. Ask one clear question.",
           question=_TEXT("One clear question"), reason=_TEXT("Why the answer changes the recommendation")),
@@ -473,16 +517,21 @@ TOOLS = [
           main_problem=_TEXT("The problem to solve, with its numbers"),
           likely_reason=_TEXT("Why these crashes probably happen, and how sure you are"),
           recommendations={"type": "array", "description": "Zero to three fixes. An empty list is a valid answer.", "items": {
-              "type": "object", "additionalProperties": False, "required": ["cmf_id", "only_if", "avoided_per_year", "reason", "contrary_studies", "answer_to_contrary_studies"],
+              "type": "object", "additionalProperties": False, "required": ["cmf_id", "only_if", "avoided_per_year", "reason", "contrary_studies", "answer_to_contrary_studies", "side_effect_studies", "answer_to_side_effects"],
               "properties": {"cmf_id": _ID,
                              "only_if": _TEXT("The condition that must be true at the place"),
                              "avoided_per_year": {"type": "number", "description": "The number from estimate_benefit"},
                              "reason": _TEXT("Why this study and this fix"),
                              "contrary_studies": {"type": "array", "items": {"type": "integer"}, "description": "The cmf_ids that check_fit lists under 'strongest'. An empty list if there are none."},
-                             "answer_to_contrary_studies": _TEXT("What the contrary studies found, and why the fix is still an option. Write 'none' if there are no contrary studies.")}}},
+                             "answer_to_contrary_studies": _TEXT("What the contrary studies found, and why the fix is still an option. Write 'none' if there are no contrary studies."),
+                             "side_effect_studies": {"type": "array", "items": {"type": "integer"}, "description": "The cmf_ids that estimate_benefit lists under 'more_crashes'. An empty list if there are none."},
+                             "answer_to_side_effects": _TEXT("Which other crashes can increase, by how many per year at this place, and why the fix is still worth it. Write 'none' if there are none.")}}},
           rejected={"type": "array", "description": "Fixes that looked good but do not fit", "items": {
               "type": "object", "additionalProperties": False, "required": ["cmf_id", "reason"],
               "properties": {"cmf_id": _ID, "reason": _TEXT("Why it was rejected")}}},
+          left_turn_signal_today={"type": "string", "enum": ["permissive", "protected/permissive", "protected", "unknown"], "description": "What the engineer said. Use 'unknown' if nobody told you."},
+          signals_without_a_fix={"type": "array", "items": {"type": "string", "enum": ["permissive", "protected/permissive"]},
+                                 "description": "Only if the signal is unknown and you recommend a change of the left-turn signal: the signals for which you searched and found no fix that fits."},
           open_questions={"type": "array", "items": {"type": "string"}, "description": "Facts that a person must check at the place"},
           confidence={"type": "string", "enum": ["low", "medium", "high"], "description": "How sure you are about the recommendation"}),
 ]
@@ -506,9 +555,10 @@ def check_report(report, trace):
         problems.append(f"'crashes' must be a number from crash_summary, not {report['crashes']}.")
     read = {t["arguments"]["cmf_id"] for t in used("read_study")}
     fits = {t["arguments"]["cmf_id"]: t["result"] for t in used("check_fit")}
-    benefits = {}
+    benefits, side = {}, {}
     for t in used("estimate_benefit"):
         benefits.setdefault(t["arguments"]["cmf_id"], []).append(t["result"]["avoided_per_year"])
+        side[t["arguments"]["cmf_id"]] = t["result"]["effects_on_other_crashes"]["more_crashes"]
     for item in report["recommendations"]:
         n = item["cmf_id"]
         if n not in read:
@@ -527,8 +577,19 @@ def check_report(report, trace):
             problems.append(f"CMF {n}: use estimate_benefit for the number of avoided crashes.")
         elif all(abs(item["avoided_per_year"] - b) > 0.06 for b in benefits[n]):
             problems.append(f"CMF {n}: avoided_per_year must be {benefits[n][-1]}, not {item['avoided_per_year']}.")
+        for other in side.get(n, []):
+            if other["cmf_id"] not in item["side_effect_studies"]:
+                problems.append(f"CMF {n}: the same fix increases '{other['crash_type']}' (CMF {other['cmf']}, study {other['cmf_id']}, about {other['added_per_year_here']} more per year here). "
+                                "Add the study to 'side_effect_studies' and explain it in 'answer_to_side_effects'.")
+        start = signal_change(n)[0]
+        if start and report["left_turn_signal_today"] not in ("unknown", start):
+            problems.append(f"CMF {n}: the study starts from '{start}', but the signal today is '{report['left_turn_signal_today']}'. Remove it.")
         if len(item["only_if"].strip()) < 10:
             problems.append(f"CMF {n}: write the condition that must be true at the place in 'only_if'.")
+    starts = {signal_change(item["cmf_id"])[0] for item in report["recommendations"]} - {None}
+    if starts and report["left_turn_signal_today"] == "unknown":
+        for signal in {"permissive", "protected/permissive"} - starts - set(report["signals_without_a_fix"]):
+            problems.append(f"The signal today is unknown. Give an option for '{signal}' too, or search for one and add '{signal}' to 'signals_without_a_fix'.")
     for item in report["rejected"]:
         if _study(item["cmf_id"]) is None:
             problems.append(f"CMF {item['cmf_id']} in 'rejected' does not exist in the database.")
@@ -549,6 +610,9 @@ def add_facts(report, trace):
         crash_type = fits[item["cmf_id"]]["arguments"]["crash_type"] if item["cmf_id"] in fits else _parts(s["crash_type"])[0]
         for other in contrary_studies(item["cmf_id"], crash_type)["strongest"]:
             warnings.append(f"Contrary study: CMF {other['cmf_id']} ({other['stars']} stars, {other['state']} {other['year']}) found a CMF of {other['cmf']} for the same kind of change.")
+        for other in benefits.get(item["cmf_id"], {}).get("effects_on_other_crashes", {}).get("more_crashes", []):
+            warnings.append(f"Side effect: CMF {other['cmf_id']} ({other['stars']} stars) found an increase for '{other['crash_type']}' (CMF {other['cmf']}). "
+                            f"Here this means about {other['added_per_year_here']} more per year.")
         if s["stars"] <= 2:
             warnings.append(f"Weak evidence: only {s['stars']} of 5 stars.")
         if str(s["method"]).lower().startswith("simple before"):

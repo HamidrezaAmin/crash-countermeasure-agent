@@ -1,0 +1,1691 @@
+{
+ "model": "gpt-6-luna",
+ "task": "Find the main safety problem at Western Ave and 51st St in Chicago (latitude 41.801080, longitude -87.683818), and recommend safety fixes. Put the most important fix first. Use a radius of 60 meters.",
+ "status": "accepted",
+ "report": {
+  "crashes": 234,
+  "main_problem": "Prioritize pedestrian crashes because they caused all 4 killed-or-seriously-injured people: 11 pedestrian crashes, 11 injured people, and 4 killed or seriously injured. Pedestrian crashes are 5% of crashes, versus 2% at busy signals. Left-turn crashes also cause many injuries (22), but no killed-or-seriously-injured people are recorded in that type.",
+  "likely_reason": "Failure to yield may contribute: it was recorded in 36% of pedestrian crashes. Darkness was recorded in 36%, but most crashes happened in the afternoon. Police could not determine many causes, so these are clues, not proof. The crash data do not identify the specific vehicle movement or crosswalk conflict.",
+  "recommendations": [
+   {
+    "cmf_id": 9903,
+    "only_if": "Confirm that the current signal does not already give pedestrians a leading interval. The study's prior condition is signal phasing without an LPI. The study includes LPIs at all crossings or only crossings parallel to the major road.",
+    "avoided_per_year": 0.4,
+    "reason": "This five-star study is from Chicago and its crash type and signal control fit. It found fewer vehicle-pedestrian crashes. The estimate is 0.4 avoided per year here, with a low-to-high range of 0.1 to 0.7. Pedestrian crashes are the priority because they account for all recorded killed-or-seriously-injured people at this location. The estimate tool lists no crash type that increases; its separate all-crash result indicates fewer crashes, without an avoided-per-year estimate. The benefit may be smaller because this location has unusually many crashes.",
+    "contrary_studies": [],
+    "answer_to_contrary_studies": "none",
+    "side_effect_studies": [],
+    "answer_to_side_effects": "none",
+    "facts_from_database": {
+     "fix": "Modify signal phasing (implement a leading pedestrian interval)",
+     "cmf": 0.81,
+     "stars": 5,
+     "crash_type": "Vehicle/pedestrian",
+     "situation_before": "Signal phasing without leading pedestrian interval",
+     "study": "Safety Evaluation of Protected Left-Turn Phasing and Leading Pedestrian Intervals on Pedestrian Safety",
+     "study_year": 2018,
+     "state": "IL",
+     "avoided_low": 0.1,
+     "avoided_high": 0.7,
+     "warnings": [
+      "The study does not say enough about: number of legs."
+     ]
+    }
+   }
+  ],
+  "rejected": [
+   {
+    "cmf_id": 4270,
+    "reason": "It is a plausible left-turn treatment only if the current phasing is permissive, but the estimate predicts 3.8 more crashes per year overall, including 1.0 more rear-end and 0.2 more pedestrian crashes per year. The estimated 1.3 fewer left-turn crashes per year does not justify that predicted overall increase. The strongest contrary results were also read: study 12091 found 1.416 for a permissive-to-protected/permissive change; study 12093 found 1.288 for a one-roadway-to-both-roadway protected/permissive change, which is not the same exact before/after condition."
+   }
+  ],
+  "left_turn_signal_today": "unknown",
+  "signals_without_a_fix": [],
+  "open_questions": [
+   "Check whether this signal already provides a leading pedestrian interval, and which crosswalks receive it.",
+   "Check whether pedestrian crashes involve turning vehicles and whether yielding visibility or signal timing can be improved."
+  ],
+  "confidence": "medium"
+ },
+ "trace": [
+  {
+   "step": 1,
+   "tool": "crash_summary",
+   "arguments": {
+    "latitude": 41.80108,
+    "longitude": -87.683818,
+    "radius_m": 60
+   },
+   "result": {
+    "radius_m": 60,
+    "years_of_data": 4.99,
+    "crashes": 234,
+    "injured_people": 69,
+    "killed_people": 1,
+    "seriously_injured_people": 3,
+    "killed_or_seriously_injured_people": 4,
+    "crash_types": [
+     {
+      "crash_type": "Sideswipe",
+      "crashes": 52,
+      "share_percent": 22,
+      "typical_share_at_busy_signals_percent": 20.0,
+      "injured_people": 4,
+      "killed_or_seriously_injured_people": 0
+     },
+     {
+      "crash_type": "Rear end",
+      "crashes": 51,
+      "share_percent": 22,
+      "typical_share_at_busy_signals_percent": 26.0,
+      "injured_people": 10,
+      "killed_or_seriously_injured_people": 0
+     },
+     {
+      "crash_type": "Left turn",
+      "crashes": 46,
+      "share_percent": 20,
+      "typical_share_at_busy_signals_percent": 18.0,
+      "injured_people": 22,
+      "killed_or_seriously_injured_people": 0
+     },
+     {
+      "crash_type": "Angle",
+      "crashes": 39,
+      "share_percent": 17,
+      "typical_share_at_busy_signals_percent": 10.0,
+      "injured_people": 8,
+      "killed_or_seriously_injured_people": 0
+     },
+     {
+      "crash_type": "Right turn",
+      "crashes": 15,
+      "share_percent": 6,
+      "typical_share_at_busy_signals_percent": 7.0,
+      "injured_people": 0,
+      "killed_or_seriously_injured_people": 0
+     },
+     {
+      "crash_type": "Vehicle/pedestrian",
+      "crashes": 11,
+      "share_percent": 5,
+      "typical_share_at_busy_signals_percent": 2.0,
+      "injured_people": 11,
+      "killed_or_seriously_injured_people": 4
+     },
+     {
+      "crash_type": "Fixed object",
+      "crashes": 2,
+      "share_percent": 1,
+      "typical_share_at_busy_signals_percent": 2.0,
+      "injured_people": 0,
+      "killed_or_seriously_injured_people": 0
+     },
+     {
+      "crash_type": "Head on",
+      "crashes": 2,
+      "share_percent": 1,
+      "typical_share_at_busy_signals_percent": 1.0,
+      "injured_people": 6,
+      "killed_or_seriously_injured_people": 0
+     },
+     {
+      "crash_type": "Vehicle/bicycle",
+      "crashes": 2,
+      "share_percent": 1,
+      "typical_share_at_busy_signals_percent": 1.0,
+      "injured_people": 2,
+      "killed_or_seriously_injured_people": 0
+     }
+    ],
+    "traffic_control": "Signalized",
+    "signal_recorded_percent": 76,
+    "legs": "4-leg",
+    "legs_agreement_percent": 95,
+    "streets": {
+     "WESTERN AVE": 104,
+     "51ST ST": 73,
+     "WESTERN BLVD": 57
+    },
+    "most_common_speed_limit": 30,
+    "warnings": [
+     "Traffic volume is not in the data, so do not call this place more dangerous than others.",
+     "18% of the records say 'no controls' although most records report a signal."
+    ]
+   },
+   "seconds": 2.4,
+   "input_tokens": 2044,
+   "output_tokens": 56,
+   "cached_tokens": 0
+  },
+  {
+   "step": 2,
+   "tool": "crash_details",
+   "arguments": {
+    "latitude": 41.80108,
+    "longitude": -87.683818,
+    "crash_type": "Vehicle/pedestrian",
+    "radius_m": 60
+   },
+   "result": {
+    "crash_type": "Vehicle/pedestrian",
+    "crashes": 11,
+    "crashes_per_year": 2.2,
+    "crashes_by_year": {
+     "2022": 2,
+     "2023": 3,
+     "2024": 3,
+     "2025": 1,
+     "2026": 2
+    },
+    "injured_people": 11,
+    "recorded_causes_percent": {
+     "Failing to yield right-of-way": 36,
+     "Not applicable": 18,
+     "Unable to determine": 18,
+     "Driving skills/knowledge/experience": 9,
+     "Improper lane usage": 9,
+     "Weather": 9
+    },
+    "in_darkness_percent": 36,
+    "wet_snowy_or_icy_road_percent": 18,
+    "note": "The police could not determine many causes, so read these numbers as signs and not as proof."
+   },
+   "seconds": 1.8,
+   "input_tokens": 2839,
+   "output_tokens": 125,
+   "cached_tokens": 1918
+  },
+  {
+   "step": 3,
+   "tool": "crash_details",
+   "arguments": {
+    "latitude": 41.80108,
+    "longitude": -87.683818,
+    "crash_type": "Left turn",
+    "radius_m": 60
+   },
+   "result": {
+    "crash_type": "Left turn",
+    "crashes": 46,
+    "crashes_per_year": 9.2,
+    "crashes_by_year": {
+     "2022": 10,
+     "2023": 7,
+     "2024": 11,
+     "2025": 9,
+     "2026": 9
+    },
+    "injured_people": 22,
+    "recorded_causes_percent": {
+     "Unable to determine": 33,
+     "Failing to yield right-of-way": 28,
+     "Improper turning/no signal": 11,
+     "Disregarding traffic signals": 7,
+     "Driving skills/knowledge/experience": 4,
+     "Failing to reduce speed to avoid crash": 4
+    },
+    "in_darkness_percent": 43,
+    "wet_snowy_or_icy_road_percent": 13,
+    "note": "The police could not determine many causes, so read these numbers as signs and not as proof."
+   },
+   "seconds": 1.5,
+   "input_tokens": 3162,
+   "output_tokens": 63,
+   "cached_tokens": 2713
+  },
+  {
+   "step": 4,
+   "tool": "crash_details",
+   "arguments": {
+    "latitude": 41.80108,
+    "longitude": -87.683818,
+    "crash_type": "Angle",
+    "radius_m": 60
+   },
+   "result": {
+    "crash_type": "Angle",
+    "crashes": 39,
+    "crashes_per_year": 7.8,
+    "crashes_by_year": {
+     "2022": 6,
+     "2023": 8,
+     "2024": 11,
+     "2025": 6,
+     "2026": 8
+    },
+    "injured_people": 8,
+    "recorded_causes_percent": {
+     "Disregarding traffic signals": 44,
+     "Unable to determine": 28,
+     "Failing to yield right-of-way": 15,
+     "Equipment - vehicle condition": 3,
+     "Following too closely": 3,
+     "Not applicable": 3
+    },
+    "in_darkness_percent": 54,
+    "wet_snowy_or_icy_road_percent": 26,
+    "note": "The police could not determine many causes, so read these numbers as signs and not as proof."
+   },
+   "seconds": 2.4,
+   "input_tokens": 3432,
+   "output_tokens": 41,
+   "cached_tokens": 3036
+  },
+  {
+   "step": 5,
+   "tool": "crash_hours",
+   "arguments": {
+    "latitude": 41.80108,
+    "longitude": -87.683818,
+    "crash_type": "Vehicle/pedestrian",
+    "radius_m": 60
+   },
+   "result": {
+    "crash_type": "Vehicle/pedestrian",
+    "crashes": 11,
+    "night_0_to_5": 0,
+    "morning_6_to_11": 1,
+    "afternoon_12_to_17": 7,
+    "evening_18_to_23": 3
+   },
+   "seconds": 2.3,
+   "input_tokens": 3669,
+   "output_tokens": 141,
+   "cached_tokens": 3306
+  },
+  {
+   "step": 6,
+   "tool": "search_fixes",
+   "arguments": {
+    "crash_type": "Vehicle/pedestrian",
+    "words": null,
+    "legs": "4-leg",
+    "minimum_stars": 1
+   },
+   "result": {
+    "crash_type": "Vehicle/pedestrian",
+    "words": null,
+    "legs": "4-leg",
+    "fixes_found": 16,
+    "fixes_shown": 15,
+    "fixes_hidden_because_of_minimum_stars": 0,
+    "fixes": [
+     {
+      "fix": "Modify signal phasing (implement a leading pedestrian interval)",
+      "results": 7,
+      "best_stars": 5,
+      "cmf_from": 0.413,
+      "cmf_to": 0.91,
+      "effect": "fewer crashes",
+      "legs_in_studies": [
+       "3-leg",
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 9903,
+        "cmf": 0.81,
+        "stars": 5,
+        "state": "IL",
+        "year": 2018
+       },
+       {
+        "cmf_id": 9906,
+        "cmf": 0.81,
+        "stars": 5,
+        "state": "IL",
+        "year": 2018
+       },
+       {
+        "cmf_id": 9918,
+        "cmf": 0.87,
+        "stars": 5,
+        "state": "IL,NY,NC",
+        "year": 2018
+       },
+       {
+        "cmf_id": 1993,
+        "cmf": 0.413,
+        "stars": 4,
+        "state": "PA",
+        "year": 2009
+       }
+      ]
+     },
+     {
+      "fix": "Change permissive left-turn phasing to protected only or protected/permissive",
+      "results": 4,
+      "best_stars": 5,
+      "cmf_from": 0.718,
+      "cmf_to": 1.136,
+      "effect": "mixed",
+      "legs_in_studies": [
+       "not stated"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 9894,
+        "cmf": 1.106,
+        "stars": 5,
+        "state": "notusa",
+        "year": 2018
+       },
+       {
+        "cmf_id": 9888,
+        "cmf": 1.136,
+        "stars": 4,
+        "state": "IL",
+        "year": 2018
+       },
+       {
+        "cmf_id": 9891,
+        "cmf": 0.718,
+        "stars": 4,
+        "state": "NY",
+        "year": 2018
+       },
+       {
+        "cmf_id": 9897,
+        "cmf": 1.091,
+        "stars": 4,
+        "state": "notusa,IL,NY",
+        "year": 2018
+       }
+      ]
+     },
+     {
+      "fix": "Convert from yield signal control to signalized control",
+      "results": 12,
+      "best_stars": 3,
+      "cmf_from": 0.62,
+      "cmf_to": 0.94,
+      "effect": "fewer crashes",
+      "legs_in_studies": [
+       "3-leg",
+       "4-leg",
+       "More than 4 legs"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 2673,
+        "cmf": 0.76,
+        "stars": 3,
+        "state": "notusa",
+        "year": 2010
+       },
+       {
+        "cmf_id": 2679,
+        "cmf": 0.7,
+        "stars": 3,
+        "state": "notusa",
+        "year": 2010
+       },
+       {
+        "cmf_id": 2581,
+        "cmf": 0.84,
+        "stars": 2,
+        "state": "notusa",
+        "year": 2010
+       },
+       {
+        "cmf_id": 2583,
+        "cmf": 0.94,
+        "stars": 2,
+        "state": "notusa",
+        "year": 2010
+       }
+      ]
+     },
+     {
+      "fix": "Install pedestrian countdown timer",
+      "results": 12,
+      "best_stars": 3,
+      "cmf_from": 0.3,
+      "cmf_to": 1.042,
+      "effect": "mixed",
+      "legs_in_studies": [
+       "not stated"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 5272,
+        "cmf": 0.3,
+        "stars": 3,
+        "state": "MI",
+        "year": 2012
+       },
+       {
+        "cmf_id": 5273,
+        "cmf": 0.45,
+        "stars": 3,
+        "state": "MI",
+        "year": 2012
+       },
+       {
+        "cmf_id": 5318,
+        "cmf": 1.014,
+        "stars": 2,
+        "state": "notusa",
+        "year": 2012
+       },
+       {
+        "cmf_id": 5319,
+        "cmf": 0.838,
+        "stars": 2,
+        "state": "notusa",
+        "year": 2012
+       }
+      ]
+     },
+     {
+      "fix": "Convert pelican crossing or farside pedestrian signal to puffin crossing",
+      "results": 3,
+      "best_stars": 3,
+      "cmf_from": 0.61,
+      "cmf_to": 0.78,
+      "effect": "fewer crashes",
+      "legs_in_studies": [
+       "3-leg",
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 3889,
+        "cmf": 0.76,
+        "stars": 3,
+        "state": "notusa",
+        "year": 2011
+       },
+       {
+        "cmf_id": 3890,
+        "cmf": 0.61,
+        "stars": 2,
+        "state": "notusa",
+        "year": 2011
+       },
+       {
+        "cmf_id": 3891,
+        "cmf": 0.78,
+        "stars": 2,
+        "state": "notusa",
+        "year": 2011
+       }
+      ]
+     },
+     {
+      "fix": "Add exclusive pedestrian phasing",
+      "results": 1,
+      "best_stars": 3,
+      "cmf_from": 0.65,
+      "cmf_to": 0.65,
+      "effect": "fewer crashes",
+      "legs_in_studies": [
+       "not stated"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 5244,
+        "cmf": 0.65,
+        "stars": 3,
+        "state": "NY",
+        "year": 2013
+       }
+      ]
+     },
+     {
+      "fix": "Increase length of signal phases to allow pedestrians more crossing time",
+      "results": 1,
+      "best_stars": 3,
+      "cmf_from": 0.49,
+      "cmf_to": 0.49,
+      "effect": "fewer crashes",
+      "legs_in_studies": [
+       "not stated"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 5252,
+        "cmf": 0.49,
+        "stars": 3,
+        "state": "NY",
+        "year": 2013
+       }
+      ]
+     },
+     {
+      "fix": "Remove unwarranted signal (one-lane, one-way streets, excluding major arterials)",
+      "results": 1,
+      "best_stars": 3,
+      "cmf_from": 0.82,
+      "cmf_to": 0.82,
+      "effect": "fewer crashes",
+      "legs_in_studies": [
+       "not stated"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 331,
+        "cmf": 0.82,
+        "stars": 3,
+        "state": null,
+        "year": 1997
+       }
+      ]
+     },
+     {
+      "fix": "Permit right-turn-on-red",
+      "results": 7,
+      "best_stars": 2,
+      "cmf_from": 1.43,
+      "cmf_to": 2.08,
+      "effect": "more crashes",
+      "legs_in_studies": [
+       "not stated"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 369,
+        "cmf": 1.43,
+        "stars": 2,
+        "state": null,
+        "year": 1982
+       },
+       {
+        "cmf_id": 370,
+        "cmf": 2.08,
+        "stars": 2,
+        "state": null,
+        "year": 1982
+       },
+       {
+        "cmf_id": 371,
+        "cmf": 1.57,
+        "stars": 2,
+        "state": null,
+        "year": 1982
+       },
+       {
+        "cmf_id": 426,
+        "cmf": 1.43,
+        "stars": 2,
+        "state": null,
+        "year": 1982
+       }
+      ]
+     },
+     {
+      "fix": "Modify change plus clearance interval to ITE 1985 Proposed Recommended Practice",
+      "results": 2,
+      "best_stars": 2,
+      "cmf_from": 0.63,
+      "cmf_to": 0.63,
+      "effect": "fewer crashes",
+      "legs_in_studies": [
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 383,
+        "cmf": 0.63,
+        "stars": 2,
+        "state": null,
+        "year": 2002
+       },
+       {
+        "cmf_id": 387,
+        "cmf": 0.63,
+        "stars": 2,
+        "state": null,
+        "year": 2002
+       }
+      ]
+     },
+     {
+      "fix": "Provide split phases",
+      "results": 2,
+      "best_stars": 2,
+      "cmf_from": 0.663,
+      "cmf_to": 0.74,
+      "effect": "fewer crashes",
+      "legs_in_studies": [
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 4119,
+        "cmf": 0.663,
+        "stars": 2,
+        "state": "NY",
+        "year": 2012
+       },
+       {
+        "cmf_id": 5248,
+        "cmf": 0.74,
+        "stars": 2,
+        "state": "NY",
+        "year": 2013
+       }
+      ]
+     },
+     {
+      "fix": "Implement barnes dance",
+      "results": 1,
+      "best_stars": 2,
+      "cmf_from": 0.538,
+      "cmf_to": 0.538,
+      "effect": "fewer crashes",
+      "legs_in_studies": [
+       "3-leg",
+       "4-leg",
+       "More than 4 legs"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 4117,
+        "cmf": 0.538,
+        "stars": 2,
+        "state": "NY",
+        "year": 2012
+       }
+      ]
+     },
+     {
+      "fix": "Increase cycle length for pedestrian crossing",
+      "results": 1,
+      "best_stars": 2,
+      "cmf_from": 0.521,
+      "cmf_to": 0.521,
+      "effect": "fewer crashes",
+      "legs_in_studies": [
+       "3-leg",
+       "4-leg",
+       "More than 4 legs"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 4115,
+        "cmf": 0.521,
+        "stars": 2,
+        "state": "NY",
+        "year": 2012
+       }
+      ]
+     },
+     {
+      "fix": "Install a traffic signal",
+      "results": 1,
+      "best_stars": 2,
+      "cmf_from": 1.12,
+      "cmf_to": 1.12,
+      "effect": "more crashes",
+      "legs_in_studies": [
+       "3-leg",
+       "4-leg",
+       "More than 4 legs"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 4121,
+        "cmf": 1.12,
+        "stars": 2,
+        "state": "NY",
+        "year": 2012
+       }
+      ]
+     },
+     {
+      "fix": "Install flashing yellow arrow",
+      "results": 1,
+      "best_stars": 2,
+      "cmf_from": 1.0,
+      "cmf_to": 1.0,
+      "effect": "more crashes",
+      "legs_in_studies": [
+       "not stated"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 5274,
+        "cmf": 1.0,
+        "stars": 2,
+        "state": "MI",
+        "year": 2012
+       }
+      ]
+     }
+    ],
+    "hint": "The list shows at most 15 fixes. Use 'words' to see others, for example 'protected' or 'pedestrian'. For an unusual place, the only studies that fit can have few stars."
+   },
+   "seconds": 2.0,
+   "input_tokens": 3887,
+   "output_tokens": 49,
+   "cached_tokens": 3543
+  },
+  {
+   "step": 7,
+   "tool": "search_fixes",
+   "arguments": {
+    "crash_type": "Left turn",
+    "words": "protected",
+    "legs": "4-leg",
+    "minimum_stars": 1
+   },
+   "result": {
+    "crash_type": "Left turn",
+    "words": "protected",
+    "legs": "4-leg",
+    "fixes_found": 16,
+    "fixes_shown": 15,
+    "fixes_hidden_because_of_minimum_stars": 0,
+    "fixes": [
+     {
+      "fix": "Change permissive left-turn phasing to protected/permissive",
+      "results": 9,
+      "best_stars": 5,
+      "cmf_from": 0.858,
+      "cmf_to": 1.61,
+      "effect": "mixed",
+      "legs_in_studies": [
+       "3-leg",
+       "4-leg",
+       "More than 4 legs"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 4270,
+        "cmf": 0.862,
+        "stars": 5,
+        "state": "notusa,NC",
+        "year": 2011
+       },
+       {
+        "cmf_id": 4470,
+        "cmf": 0.862,
+        "stars": 4,
+        "state": "notusa,NC",
+        "year": 2012
+       },
+       {
+        "cmf_id": 4474,
+        "cmf": 0.858,
+        "stars": 4,
+        "state": "notusa",
+        "year": 2012
+       },
+       {
+        "cmf_id": 4486,
+        "cmf": 0.865,
+        "stars": 3,
+        "state": "NC",
+        "year": 2012
+       }
+      ]
+     },
+     {
+      "fix": "Changing left turn phasing from protected-permissive to flashing yellow arrow (FYA)",
+      "results": 14,
+      "best_stars": 4,
+      "cmf_from": 0.52,
+      "cmf_to": 1.34,
+      "effect": "mixed",
+      "legs_in_studies": [
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 11325,
+        "cmf": 0.85,
+        "stars": 4,
+        "state": "AZ",
+        "year": 2023
+       },
+       {
+        "cmf_id": 11328,
+        "cmf": 0.68,
+        "stars": 4,
+        "state": "AZ",
+        "year": 2023
+       },
+       {
+        "cmf_id": 11330,
+        "cmf": 0.69,
+        "stars": 4,
+        "state": "AZ",
+        "year": 2023
+       },
+       {
+        "cmf_id": 11333,
+        "cmf": 0.65,
+        "stars": 4,
+        "state": "AZ",
+        "year": 2023
+       }
+      ]
+     },
+     {
+      "fix": "Changing left turn phasing from protected to flashing yellow arrow (FYA)",
+      "results": 9,
+      "best_stars": 4,
+      "cmf_from": 1.052,
+      "cmf_to": 3.696,
+      "effect": "more crashes",
+      "legs_in_studies": [
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 4173,
+        "cmf": 2.242,
+        "stars": 4,
+        "state": "NC,OR,WA",
+        "year": 2011
+       },
+       {
+        "cmf_id": 4497,
+        "cmf": 2.043,
+        "stars": 4,
+        "state": "OR,WA",
+        "year": 2012
+       },
+       {
+        "cmf_id": 4498,
+        "cmf": 2.073,
+        "stars": 4,
+        "state": "OR,WA",
+        "year": 2012
+       },
+       {
+        "cmf_id": 4508,
+        "cmf": 2.683,
+        "stars": 3,
+        "state": "NC",
+        "year": 2012
+       }
+      ]
+     },
+     {
+      "fix": "Changing left turn phasing on more than one approach from permissive to protected-permissive",
+      "results": 3,
+      "best_stars": 4,
+      "cmf_from": 0.762,
+      "cmf_to": 0.834,
+      "effect": "fewer crashes",
+      "legs_in_studies": [
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 4170,
+        "cmf": 0.787,
+        "stars": 4,
+        "state": "notusa,NC",
+        "year": 2011
+       },
+       {
+        "cmf_id": 4482,
+        "cmf": 0.762,
+        "stars": 4,
+        "state": "notusa",
+        "year": 2012
+       },
+       {
+        "cmf_id": 4494,
+        "cmf": 0.834,
+        "stars": 3,
+        "state": "NC",
+        "year": 2012
+       }
+      ]
+     },
+     {
+      "fix": "Changing left turn phasing on one approach from permissive to protected-permissive",
+      "results": 3,
+      "best_stars": 4,
+      "cmf_from": 0.919,
+      "cmf_to": 0.928,
+      "effect": "fewer crashes",
+      "legs_in_studies": [
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 4166,
+        "cmf": 0.925,
+        "stars": 4,
+        "state": "notusa,NC",
+        "year": 2011
+       },
+       {
+        "cmf_id": 4478,
+        "cmf": 0.919,
+        "stars": 3,
+        "state": "notusa",
+        "year": 2012
+       },
+       {
+        "cmf_id": 4490,
+        "cmf": 0.928,
+        "stars": 3,
+        "state": "NC",
+        "year": 2012
+       }
+      ]
+     },
+     {
+      "fix": "Left-turn signal phasing",
+      "results": 3,
+      "best_stars": 4,
+      "cmf_from": 0.505,
+      "cmf_to": 1.288,
+      "effect": "mixed",
+      "legs_in_studies": [
+       "not stated"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 12093,
+        "cmf": 1.288,
+        "stars": 4,
+        "state": "UT",
+        "year": 2025
+       },
+       {
+        "cmf_id": 12094,
+        "cmf": 0.733,
+        "stars": 4,
+        "state": "UT",
+        "year": 2025
+       },
+       {
+        "cmf_id": 12095,
+        "cmf": 0.505,
+        "stars": 3,
+        "state": "UT",
+        "year": 2025
+       }
+      ]
+     },
+     {
+      "fix": "Protected/permissive to protected-only left turn phasing",
+      "results": 6,
+      "best_stars": 3,
+      "cmf_from": 0.239,
+      "cmf_to": 1.096,
+      "effect": "mixed",
+      "legs_in_studies": [
+       "3-leg",
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 10748,
+        "cmf": 0.66,
+        "stars": 3,
+        "state": "LA",
+        "year": 2021
+       },
+       {
+        "cmf_id": 11162,
+        "cmf": 0.334,
+        "stars": 3,
+        "state": "LA",
+        "year": 2022
+       },
+       {
+        "cmf_id": 11163,
+        "cmf": 0.239,
+        "stars": 3,
+        "state": "LA",
+        "year": 2022
+       },
+       {
+        "cmf_id": 11164,
+        "cmf": 0.452,
+        "stars": 3,
+        "state": "LA",
+        "year": 2022
+       }
+      ]
+     },
+     {
+      "fix": "Change from protected only to flashing yellow arrow protected/permissive left turn",
+      "results": 3,
+      "best_stars": 3,
+      "cmf_from": 3.428,
+      "cmf_to": 4.778,
+      "effect": "more crashes",
+      "legs_in_studies": [
+       "3-leg",
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 9401,
+        "cmf": 3.428,
+        "stars": 3,
+        "state": "UT",
+        "year": 2018
+       },
+       {
+        "cmf_id": 7688,
+        "cmf": 3.684,
+        "stars": 2,
+        "state": "NC",
+        "year": 2015
+       },
+       {
+        "cmf_id": 7689,
+        "cmf": 4.778,
+        "stars": 2,
+        "state": "NC",
+        "year": 2015
+       }
+      ]
+     },
+     {
+      "fix": "Change from 5-section \"doghouse\" protected/permissive left turn to flashing red arrow protected/permissive left turn",
+      "results": 2,
+      "best_stars": 3,
+      "cmf_from": 0.53,
+      "cmf_to": 0.63,
+      "effect": "fewer crashes",
+      "legs_in_studies": [
+       "3-leg",
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 10028,
+        "cmf": 0.53,
+        "stars": 3,
+        "state": "MD",
+        "year": 2019
+       },
+       {
+        "cmf_id": 10029,
+        "cmf": 0.63,
+        "stars": 3,
+        "state": "MD",
+        "year": 2019
+       }
+      ]
+     },
+     {
+      "fix": "Change from 5-section \"doghouse\" protected/permissive left turn to flashing yellow arrow protected/permissive left turn",
+      "results": 2,
+      "best_stars": 3,
+      "cmf_from": 0.747,
+      "cmf_to": 0.838,
+      "effect": "fewer crashes",
+      "legs_in_studies": [
+       "3-leg",
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 7696,
+        "cmf": 0.838,
+        "stars": 3,
+        "state": "NC",
+        "year": 2015
+       },
+       {
+        "cmf_id": 7697,
+        "cmf": 0.747,
+        "stars": 3,
+        "state": "NC",
+        "year": 2015
+       }
+      ]
+     },
+     {
+      "fix": "Change from permissive only to flashing yellow arrow protected/permissive left turn",
+      "results": 2,
+      "best_stars": 3,
+      "cmf_from": 0.592,
+      "cmf_to": 0.598,
+      "effect": "fewer crashes",
+      "legs_in_studies": [
+       "3-leg",
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 7684,
+        "cmf": 0.598,
+        "stars": 3,
+        "state": "NC",
+        "year": 2015
+       },
+       {
+        "cmf_id": 7685,
+        "cmf": 0.592,
+        "stars": 2,
+        "state": "NC",
+        "year": 2015
+       }
+      ]
+     },
+     {
+      "fix": "Changing left turn phasing from permissive on one leg and protected-permissive on another leg to flashing yellow arrow (FYA)",
+      "results": 2,
+      "best_stars": 3,
+      "cmf_from": 0.586,
+      "cmf_to": 0.638,
+      "effect": "fewer crashes",
+      "legs_in_studies": [
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 4513,
+        "cmf": 0.638,
+        "stars": 3,
+        "state": "NC",
+        "year": 2012
+       },
+       {
+        "cmf_id": 4514,
+        "cmf": 0.586,
+        "stars": 3,
+        "state": "NC",
+        "year": 2012
+       }
+      ]
+     },
+     {
+      "fix": "Change from protected only to flashing yellow arrow protected/permissive left turn with time of day operation",
+      "results": 2,
+      "best_stars": 2,
+      "cmf_from": 2.371,
+      "cmf_to": 2.732,
+      "effect": "more crashes",
+      "legs_in_studies": [
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 7692,
+        "cmf": 2.732,
+        "stars": 2,
+        "state": "NC",
+        "year": 2015
+       },
+       {
+        "cmf_id": 7693,
+        "cmf": 2.371,
+        "stars": 2,
+        "state": "NC",
+        "year": 2015
+       }
+      ]
+     },
+     {
+      "fix": "Change permissive left-turn phasing to protected only",
+      "results": 2,
+      "best_stars": 2,
+      "cmf_from": 0.359,
+      "cmf_to": 0.698,
+      "effect": "fewer crashes",
+      "legs_in_studies": [
+       "3-leg",
+       "4-leg",
+       "More than 4 legs"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 4149,
+        "cmf": 0.698,
+        "stars": 2,
+        "state": "NY",
+        "year": 2012
+       },
+       {
+        "cmf_id": 4157,
+        "cmf": 0.359,
+        "stars": 2,
+        "state": "NY",
+        "year": 2012
+       }
+      ]
+     },
+     {
+      "fix": "Change permissive left-turn phasing to protected only or protected/permissive",
+      "results": 2,
+      "best_stars": 2,
+      "cmf_from": 0.984,
+      "cmf_to": 1.094,
+      "effect": "mixed",
+      "legs_in_studies": [
+       "3-leg",
+       "4-leg",
+       "More than 4 legs"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 4147,
+        "cmf": 0.984,
+        "stars": 2,
+        "state": "NY",
+        "year": 2012
+       },
+       {
+        "cmf_id": 4155,
+        "cmf": 1.094,
+        "stars": 2,
+        "state": "NY",
+        "year": 2012
+       }
+      ]
+     }
+    ],
+    "hint": "The list shows at most 15 fixes. Use 'words' to see others, for example 'protected' or 'pedestrian'. For an unusual place, the only studies that fit can have few stars."
+   },
+   "seconds": 4.1,
+   "input_tokens": 6433,
+   "output_tokens": 185,
+   "cached_tokens": 3761
+  },
+  {
+   "step": 8,
+   "tool": "read_study",
+   "arguments": {
+    "cmf_id": 9903
+   },
+   "result": {
+    "cmf_id": 9903,
+    "fix": "Modify signal phasing (implement a leading pedestrian interval)",
+    "description": null,
+    "cmf_published": 0.81,
+    "comparison_change": null,
+    "cmf": 0.81,
+    "std_error": 0.07,
+    "stars": 5,
+    "crash_type": "Vehicle/pedestrian",
+    "severity": "All",
+    "prior_condition": "Signal phasing without leading pedestrian interval",
+    "control": "Signalized",
+    "legs": "Not specified",
+    "area": "Urban and suburban",
+    "city": "Chicago",
+    "state": "IL",
+    "method": "Before/after using empirical Bayes or full Bayes",
+    "study": "Safety Evaluation of Protected Left-Turn Phasing and Leading Pedestrian Intervals on Pedestrian Safety",
+    "study_year": 2018,
+    "comments": "Crash Type = Vehicle - Pedestrian Crashes. This CMF is for sites where LPIs were implemented either at all crossings (across major and minor roads) or only for crossings across the minor road (parallel to the major road)."
+   },
+   "seconds": 1.7,
+   "input_tokens": 9540,
+   "output_tokens": 60,
+   "cached_tokens": 6307
+  },
+  {
+   "step": 9,
+   "tool": "check_fit",
+   "arguments": {
+    "cmf_id": 9903,
+    "latitude": 41.80108,
+    "longitude": -87.683818,
+    "crash_type": "Vehicle/pedestrian",
+    "radius_m": 60
+   },
+   "result": {
+    "cmf_id": 9903,
+    "fix": "Modify signal phasing (implement a leading pedestrian interval)",
+    "checks": {
+     "crash_type": "fits",
+     "traffic_control": "fits",
+     "number_of_legs": "unknown",
+     "city_area": "fits",
+     "effect": "fewer crashes"
+    },
+    "legs_here": "4-leg",
+    "legs_agreement_percent": 95,
+    "legs_in_study": null,
+    "stars": 5,
+    "notes": [],
+    "other_studies_of_the_same_change": {
+     "compared_change": "Modify signal phasing (implement a leading pedestrian interval)",
+     "results_with_fewer_crashes": 7,
+     "results_without_fewer_crashes": 0,
+     "strongest": []
+    },
+    "situation_before_the_change": "Signal phasing without leading pedestrian interval",
+    "situation_here": "NOT IN OUR DATA. Ask the engineer, or state it as a condition.",
+    "verdict": "possible, if the situation before the change is the same here"
+   },
+   "seconds": 2.5,
+   "input_tokens": 9847,
+   "output_tokens": 61,
+   "cached_tokens": 9414
+  },
+  {
+   "step": 10,
+   "tool": "estimate_benefit",
+   "arguments": {
+    "cmf_id": 9903,
+    "latitude": 41.80108,
+    "longitude": -87.683818,
+    "crash_type": "Vehicle/pedestrian",
+    "radius_m": 60
+   },
+   "result": {
+    "cmf_id": 9903,
+    "crash_type": "Vehicle/pedestrian",
+    "crashes_per_year_now": 2.2,
+    "cmf": 0.81,
+    "avoided_per_year": 0.4,
+    "avoided_low": 0.1,
+    "avoided_high": 0.7,
+    "effects_on_other_crashes": {
+     "more_crashes": [],
+     "fewer_crashes": [
+      {
+       "crash_type": "All crashes together",
+       "cmf_id": 9901,
+       "cmf": 0.9,
+       "stars": 5,
+       "same_study": true
+      }
+     ],
+     "note": "'All crashes together' contains the other types. Do not add the numbers."
+    },
+    "notes": [],
+    "caution": "This place has unusually many crashes, and such places often have fewer crashes later without any change. So the real benefit is probably smaller."
+   },
+   "seconds": 3.2,
+   "input_tokens": 10130,
+   "output_tokens": 63,
+   "cached_tokens": 9721
+  },
+  {
+   "step": 11,
+   "tool": "read_study",
+   "arguments": {
+    "cmf_id": 4270
+   },
+   "result": {
+    "cmf_id": 4270,
+    "fix": "Change permissive left-turn phasing to protected/permissive",
+    "description": "Treatment group includes intersections where signal phases were changed from permissive to protected/permissive.",
+    "cmf_published": 0.862,
+    "comparison_change": null,
+    "cmf": 0.862,
+    "std_error": 0.05,
+    "stars": 5,
+    "crash_type": "Left turn",
+    "severity": "All",
+    "prior_condition": "Permissive phasting",
+    "control": "Signalized",
+    "legs": "4-leg",
+    "area": "Urban",
+    "city": null,
+    "state": "notusa,NC",
+    "method": "Before/after using empirical Bayes or full Bayes",
+    "study": "Evaluation of Safety Strategies at Signalized Intersections",
+    "study_year": 2011,
+    "comments": "Average major and minor road volumes are computed based on weighted average in NC and Toronto. AADT applies to all sites.Assumed 2 crashes per site in both the before and after periods to estimate sample size."
+   },
+   "seconds": 3.5,
+   "input_tokens": 10396,
+   "output_tokens": 299,
+   "cached_tokens": 10004
+  },
+  {
+   "step": 12,
+   "tool": "check_fit",
+   "arguments": {
+    "cmf_id": 4270,
+    "latitude": 41.80108,
+    "longitude": -87.683818,
+    "crash_type": "Left turn",
+    "radius_m": 60
+   },
+   "result": {
+    "cmf_id": 4270,
+    "fix": "Change permissive left-turn phasing to protected/permissive",
+    "checks": {
+     "crash_type": "fits",
+     "traffic_control": "fits",
+     "number_of_legs": "fits",
+     "city_area": "fits",
+     "effect": "fewer crashes"
+    },
+    "legs_here": "4-leg",
+    "legs_agreement_percent": 95,
+    "legs_in_study": [
+     "4-leg"
+    ],
+    "stars": 5,
+    "notes": [],
+    "other_studies_of_the_same_change": {
+     "compared_change": "permissive -> protected/permissive",
+     "results_with_fewer_crashes": 17,
+     "results_without_fewer_crashes": 7,
+     "strongest": [
+      {
+       "cmf_id": 12091,
+       "cmf": 1.416,
+       "stars": 4,
+       "state": "UT",
+       "year": 2025,
+       "signal_before": "permissive",
+       "signal_after": "protected/permissive"
+      },
+      {
+       "cmf_id": 12093,
+       "cmf": 1.288,
+       "stars": 4,
+       "state": "UT",
+       "year": 2025,
+       "signal_before": "permissive",
+       "signal_after": "protected/permissive"
+      }
+     ]
+    },
+    "situation_before_the_change": "Permissive phasting",
+    "situation_here": "NOT IN OUR DATA. Ask the engineer, or state it as a condition.",
+    "verdict": "possible, if the situation before the change is the same here"
+   },
+   "seconds": 1.7,
+   "input_tokens": 10941,
+   "output_tokens": 48,
+   "cached_tokens": 10270
+  },
+  {
+   "step": 13,
+   "tool": "read_study",
+   "arguments": {
+    "cmf_id": 12091
+   },
+   "result": {
+    "cmf_id": 12091,
+    "fix": "Left-turn signal phasing",
+    "description": null,
+    "cmf_published": 1.416,
+    "comparison_change": null,
+    "cmf": 1.416,
+    "std_error": 0.108,
+    "stars": 4,
+    "crash_type": "Left turn",
+    "severity": "All",
+    "prior_condition": "Both-roadway permissive left-turn phasing",
+    "control": "Signalized",
+    "legs": null,
+    "area": null,
+    "city": null,
+    "state": "UT",
+    "method": null,
+    "study": "Evaluating the Safety Performance of Left-Turn Signal Phasing: A Roadway-Level Case Study in Utah",
+    "study_year": 2025,
+    "comments": "This CMF is for a conversion from both-roadway permissive to one-roadway permissive-protected left-turn signal phasing for left-turn crashes."
+   },
+   "seconds": 2.2,
+   "input_tokens": 11322,
+   "output_tokens": 46,
+   "cached_tokens": 10815
+  },
+  {
+   "step": 14,
+   "tool": "read_study",
+   "arguments": {
+    "cmf_id": 12093
+   },
+   "result": {
+    "cmf_id": 12093,
+    "fix": "Left-turn signal phasing",
+    "description": null,
+    "cmf_published": 1.288,
+    "comparison_change": null,
+    "cmf": 1.288,
+    "std_error": 0.103,
+    "stars": 4,
+    "crash_type": "Left turn",
+    "severity": "All",
+    "prior_condition": "One-roadway permissive-protected left-turn phasing",
+    "control": "Signalized",
+    "legs": "No values chosen.",
+    "area": null,
+    "city": null,
+    "state": "UT",
+    "method": null,
+    "study": "Evaluating the Safety Performance of Left-Turn Signal Phasing: A Roadway-Level Case Study in Utah",
+    "study_year": 2025,
+    "comments": "This CMF is for a conversion from One-roadway permissive-protected to both-roadway permissive-protected left-turn signal phasing for left-turn crashes."
+   },
+   "seconds": 1.9,
+   "input_tokens": 11578,
+   "output_tokens": 33,
+   "cached_tokens": 11196
+  },
+  {
+   "step": 15,
+   "tool": "estimate_benefit",
+   "arguments": {
+    "cmf_id": 4270,
+    "latitude": 41.80108,
+    "longitude": -87.683818,
+    "crash_type": "Left turn",
+    "radius_m": 60
+   },
+   "result": {
+    "cmf_id": 4270,
+    "crash_type": "Left turn",
+    "crashes_per_year_now": 9.2,
+    "cmf": 0.862,
+    "avoided_per_year": 1.3,
+    "avoided_low": 0.4,
+    "avoided_high": 2.2,
+    "effects_on_other_crashes": {
+     "more_crashes": [
+      {
+       "crash_type": "Vehicle/pedestrian",
+       "cmf_id": 9894,
+       "cmf": 1.106,
+       "stars": 5,
+       "same_study": false,
+       "added_per_year_here": 0.2
+      },
+      {
+       "crash_type": "Rear end",
+       "cmf_id": 4167,
+       "cmf": 1.094,
+       "stars": 5,
+       "same_study": true,
+       "added_per_year_here": 1.0
+      },
+      {
+       "crash_type": "All crashes together",
+       "cmf_id": 4164,
+       "cmf": 1.081,
+       "stars": 5,
+       "same_study": true,
+       "added_per_year_here": 3.8
+      }
+     ],
+     "fewer_crashes": [],
+     "note": "'All crashes together' contains the other types. Do not add the numbers."
+    },
+    "notes": [],
+    "caution": "This place has unusually many crashes, and such places often have fewer crashes later without any change. So the real benefit is probably smaller."
+   },
+   "seconds": 2.6,
+   "input_tokens": 11828,
+   "output_tokens": 120,
+   "cached_tokens": 11452
+  },
+  {
+   "step": 16,
+   "tool": "ask_engineer",
+   "arguments": {
+    "question": "Does this intersection currently have a leading pedestrian interval at any crosswalk?",
+    "reason": "The LPI study applies only if the signal currently starts pedestrian WALK at the same time as conflicting vehicle movements; an existing LPI would make this change inapplicable."
+   },
+   "result": {
+    "answer": "I do not know. Nobody has checked this at the place yet."
+   },
+   "seconds": 3.4,
+   "input_tokens": 12264,
+   "output_tokens": 325,
+   "cached_tokens": 11702
+  },
+  {
+   "step": 17,
+   "tool": "submit_report",
+   "arguments": {
+    "crashes": 234,
+    "main_problem": "Prioritize pedestrian crashes because they caused all 4 killed-or-seriously-injured people: 11 pedestrian crashes, 11 injured people, and 4 killed or seriously injured. Pedestrian crashes are 5% of crashes, versus 2% at busy signals. Left-turn crashes also cause many injuries (22), but no killed-or-seriously-injured people are recorded in that type.",
+    "likely_reason": "Failure to yield may contribute: it was recorded in 36% of pedestrian crashes. Darkness was recorded in 36%, but most crashes happened in the afternoon. Police could not determine many causes, so these are clues, not proof. The crash data do not identify the specific vehicle movement or crosswalk conflict.",
+    "recommendations": [
+     {
+      "cmf_id": 9903,
+      "only_if": "Confirm that the current signal does not already give pedestrians a leading interval. The study's prior condition is signal phasing without an LPI. The study includes LPIs at all crossings or only crossings parallel to the major road.",
+      "avoided_per_year": 0.4,
+      "reason": "This five-star study is from Chicago and its crash type and signal control fit. It found fewer vehicle-pedestrian crashes. The estimate is 0.4 avoided per year here, with a low-to-high range of 0.1 to 0.7. Pedestrian crashes are the priority because they account for all recorded killed-or-seriously-injured people at this location. The estimate tool lists no crash type that increases; its separate all-crash result indicates fewer crashes, without an avoided-per-year estimate. The benefit may be smaller because this location has unusually many crashes.",
+      "contrary_studies": [],
+      "answer_to_contrary_studies": "none",
+      "side_effect_studies": [],
+      "answer_to_side_effects": "none",
+      "facts_from_database": {
+       "fix": "Modify signal phasing (implement a leading pedestrian interval)",
+       "cmf": 0.81,
+       "stars": 5,
+       "crash_type": "Vehicle/pedestrian",
+       "situation_before": "Signal phasing without leading pedestrian interval",
+       "study": "Safety Evaluation of Protected Left-Turn Phasing and Leading Pedestrian Intervals on Pedestrian Safety",
+       "study_year": 2018,
+       "state": "IL",
+       "avoided_low": 0.1,
+       "avoided_high": 0.7,
+       "warnings": [
+        "The study does not say enough about: number of legs."
+       ]
+      }
+     }
+    ],
+    "rejected": [
+     {
+      "cmf_id": 4270,
+      "reason": "It is a plausible left-turn treatment only if the current phasing is permissive, but the estimate predicts 3.8 more crashes per year overall, including 1.0 more rear-end and 0.2 more pedestrian crashes per year. The estimated 1.3 fewer left-turn crashes per year does not justify that predicted overall increase. The strongest contrary results were also read: study 12091 found 1.416 for a permissive-to-protected/permissive change; study 12093 found 1.288 for a one-roadway-to-both-roadway protected/permissive change, which is not the same exact before/after condition."
+     }
+    ],
+    "left_turn_signal_today": "unknown",
+    "signals_without_a_fix": [],
+    "open_questions": [
+     "Check whether this signal already provides a leading pedestrian interval, and which crosswalks receive it.",
+     "Check whether pedestrian crashes involve turning vehicles and whether yielding visibility or signal timing can be improved."
+    ],
+    "confidence": "medium"
+   },
+   "result": {
+    "accepted": true,
+    "problems": []
+   },
+   "seconds": 10.0,
+   "input_tokens": 12620,
+   "output_tokens": 1276,
+   "cached_tokens": 12138
+  }
+ ]
+}
