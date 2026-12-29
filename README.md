@@ -97,7 +97,7 @@ The folder `runs` contains every step of the agent runs from notebooks 03 to 05 
 3. Run the notebooks in order. Notebooks 01 and 02 need no API key.
 4. For notebooks 03 to 05, create a file `.env` with the line `OPENAI_API_KEY=your key`. They load the saved runs if these are present, so running them again costs almost nothing.
 
-Notebooks 03 and 04 were run with an earlier version of the tools. To repeat their exact numbers, use the tag `tools-v3`.
+Notebooks 03 and 04 were run with an earlier version of the tools. To repeat their exact numbers, use the [first version of this repository](https://github.com/HamidrezaAmin/crash-countermeasure-agent/tree/711023f6da4c2131027978c8d3f69cac2334b40d).
 
 The city updates the crash data every day, so new downloads give slightly different numbers. The results here use data up to December 2026.
 
