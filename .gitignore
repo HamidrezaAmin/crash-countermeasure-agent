@@ -1,0 +1,11 @@
+# private key: never publish
+.env
+
+# large files that anybody can download or create again
+Data/
+
+# local backups
+notebooks/old/
+
+__pycache__/
+.ipynb_checkpoints/

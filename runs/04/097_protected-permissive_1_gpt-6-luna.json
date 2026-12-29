@@ -1,0 +1,2285 @@
+{
+ "model": "gpt-6-luna",
+ "task": "Find the main safety problem at Cicero Ave and Addison St in Chicago (latitude 41.946164, longitude -87.747215), and recommend safety fixes. Use a radius of 60 meters.",
+ "status": "accepted",
+ "report": {
+  "crashes": 240,
+  "main_problem": "Left-turn crashes are the main safety problem to address. There were 54 in about five years, with 21 injured people and 3 killed or seriously injured. They were 22% of crashes, above the 18% typical share at busy signals. Rear-end crashes are also an important excess: 80 crashes, 11 injured people, 2 killed or seriously injured, and a 33% share versus 26% typical.",
+  "likely_reason": "Failing to yield right-of-way was recorded in 31% of left-turn crashes. Causes were undetermined in 44%, so this is a clue, not proof. The engineer reports protected/permissive phasing on every approach, with a permissive turn after the arrow. Removing the permissive part could reduce conflicts with opposing traffic. Confidence in this explanation is medium-low because many reported causes are unknown.",
+  "recommendations": [
+   {
+    "cmf_id": 10748,
+    "only_if": "The engineer's reported protected/permissive left-turn phasing is current on the approaches being treated, and a protected-only phase can be safely and practically operated there.",
+    "avoided_per_year": 3.7,
+    "reason": "This 3-star study examined a protected/permissive-to-protected change at urban, signalized, four-leg intersections, matching the reported signal condition and this intersection type. It found fewer left-turn crashes. The tool estimates 3.7 left-turn crashes avoided per year here, but cautions that the true benefit may be smaller.",
+    "contrary_studies": [
+     10750
+    ],
+    "answer_to_contrary_studies": "Study 10750 found a 9.6% increase, but it was a 2-star result for property-damage-only left-turn crashes. It is a warning that results may vary; the 3-star study 10748 covers all left-turn crash severities and found a reduction.",
+    "facts_from_database": {
+     "fix": "Protected/permissive to protected-only left turn phasing",
+     "cmf": 0.66,
+     "stars": 3,
+     "crash_type": "Left turn",
+     "situation_before": "Protected/permitted left turn",
+     "study": "Safety Effectiveness of Protected Only over Permitted/Protected Left Turn Phasing in Louisiana",
+     "study_year": 2021,
+     "state": "LA",
+     "avoided_low": 2.2,
+     "avoided_high": 5.2,
+     "warnings": [
+      "Contrary study: CMF 10750 (2 stars, LA 2021) found a CMF of 1.096 for the same kind of change."
+     ]
+    }
+   }
+  ],
+  "rejected": [
+   {
+    "cmf_id": 4270,
+    "reason": "This study's before-condition was permissive-only phasing. The engineer reports protected/permissive phasing here, so that treatment does not fit the current condition."
+   }
+  ],
+  "open_questions": [
+   "Can protected-only left-turn phasing be implemented on the approaches with the left-turn crash pattern without unacceptable queues or other operational problems?",
+   "Which left-turn approaches account for these crashes, and do the police records show whether they involved conflicts with opposing traffic?"
+  ],
+  "confidence": "medium"
+ },
+ "trace": [
+  {
+   "step": 1,
+   "tool": "crash_summary",
+   "arguments": {
+    "latitude": 41.946164,
+    "longitude": -87.747215,
+    "radius_m": 60
+   },
+   "result": {
+    "radius_m": 60,
+    "years_of_data": 4.99,
+    "crashes": 240,
+    "injured_people": 43,
+    "killed_people": 0,
+    "seriously_injured_people": 6,
+    "killed_or_seriously_injured_people": 6,
+    "crash_types": [
+     {
+      "crash_type": "Rear end",
+      "crashes": 80,
+      "share_percent": 33,
+      "typical_share_at_busy_signals_percent": 26.0,
+      "injured_people": 11,
+      "killed_or_seriously_injured_people": 2
+     },
+     {
+      "crash_type": "Left turn",
+      "crashes": 54,
+      "share_percent": 22,
+      "typical_share_at_busy_signals_percent": 18.0,
+      "injured_people": 21,
+      "killed_or_seriously_injured_people": 3
+     },
+     {
+      "crash_type": "Sideswipe",
+      "crashes": 34,
+      "share_percent": 14,
+      "typical_share_at_busy_signals_percent": 20.0,
+      "injured_people": 1,
+      "killed_or_seriously_injured_people": 0
+     },
+     {
+      "crash_type": "Angle",
+      "crashes": 27,
+      "share_percent": 11,
+      "typical_share_at_busy_signals_percent": 10.0,
+      "injured_people": 3,
+      "killed_or_seriously_injured_people": 0
+     },
+     {
+      "crash_type": "Right turn",
+      "crashes": 15,
+      "share_percent": 6,
+      "typical_share_at_busy_signals_percent": 7.0,
+      "injured_people": 0,
+      "killed_or_seriously_injured_people": 0
+     },
+     {
+      "crash_type": "Fixed object",
+      "crashes": 6,
+      "share_percent": 2,
+      "typical_share_at_busy_signals_percent": 2.0,
+      "injured_people": 0,
+      "killed_or_seriously_injured_people": 0
+     },
+     {
+      "crash_type": "Vehicle/pedestrian",
+      "crashes": 5,
+      "share_percent": 2,
+      "typical_share_at_busy_signals_percent": 2.0,
+      "injured_people": 5,
+      "killed_or_seriously_injured_people": 1
+     },
+     {
+      "crash_type": "Head on",
+      "crashes": 2,
+      "share_percent": 1,
+      "typical_share_at_busy_signals_percent": 1.0,
+      "injured_people": 0,
+      "killed_or_seriously_injured_people": 0
+     },
+     {
+      "crash_type": "Vehicle/bicycle",
+      "crashes": 1,
+      "share_percent": 0,
+      "typical_share_at_busy_signals_percent": 1.0,
+      "injured_people": 1,
+      "killed_or_seriously_injured_people": 0
+     }
+    ],
+    "traffic_control": "Signalized",
+    "signal_recorded_percent": 63,
+    "legs": "4-leg",
+    "legs_agreement_percent": 96,
+    "streets": {
+     "CICERO AVE": 154,
+     "ADDISON ST": 86
+    },
+    "most_common_speed_limit": 30,
+    "warnings": [
+     "Traffic volume is not in the data, so do not call this place more dangerous than others.",
+     "28% of the records say 'no controls' although most records report a signal."
+    ]
+   },
+   "seconds": 1.3,
+   "input_tokens": 1809,
+   "output_tokens": 51,
+   "cached_tokens": 1683
+  },
+  {
+   "step": 2,
+   "tool": "crash_details",
+   "arguments": {
+    "latitude": 41.946164,
+    "longitude": -87.747215,
+    "crash_type": "Left turn",
+    "radius_m": 60
+   },
+   "result": {
+    "crash_type": "Left turn",
+    "crashes": 54,
+    "crashes_per_year": 10.8,
+    "crashes_by_year": {
+     "2022": 11,
+     "2023": 11,
+     "2024": 11,
+     "2025": 11,
+     "2026": 10
+    },
+    "injured_people": 21,
+    "recorded_causes_percent": {
+     "Unable to determine": 44,
+     "Failing to yield right-of-way": 31,
+     "Not applicable": 7,
+     "Improper turning/no signal": 6,
+     "Disregarding traffic signals": 2,
+     "Driving on wrong side/wrong way": 2
+    },
+    "in_darkness_percent": 31,
+    "wet_snowy_or_icy_road_percent": 15,
+    "note": "The police could not determine many causes, so read these numbers as signs and not as proof."
+   },
+   "seconds": 2.2,
+   "input_tokens": 2591,
+   "output_tokens": 134,
+   "cached_tokens": 1683
+  },
+  {
+   "step": 3,
+   "tool": "crash_details",
+   "arguments": {
+    "latitude": 41.946164,
+    "longitude": -87.747215,
+    "crash_type": "Rear end",
+    "radius_m": 60
+   },
+   "result": {
+    "crash_type": "Rear end",
+    "crashes": 80,
+    "crashes_per_year": 16.0,
+    "crashes_by_year": {
+     "2022": 16,
+     "2023": 17,
+     "2024": 14,
+     "2025": 14,
+     "2026": 19
+    },
+    "injured_people": 11,
+    "recorded_causes_percent": {
+     "Following too closely": 39,
+     "Unable to determine": 36,
+     "Failing to reduce speed to avoid crash": 10,
+     "Equipment - vehicle condition": 2,
+     "Failing to yield right-of-way": 2,
+     "Weather": 2
+    },
+    "in_darkness_percent": 31,
+    "wet_snowy_or_icy_road_percent": 24,
+    "note": "The police could not determine many causes, so read these numbers as signs and not as proof."
+   },
+   "seconds": 1.7,
+   "input_tokens": 2927,
+   "output_tokens": 42,
+   "cached_tokens": 2465
+  },
+  {
+   "step": 4,
+   "tool": "search_fixes",
+   "arguments": {
+    "crash_type": "Left turn",
+    "words": null,
+    "legs": "4-leg",
+    "minimum_stars": 1
+   },
+   "result": {
+    "crash_type": "Left turn",
+    "words": null,
+    "legs": "4-leg",
+    "fixes_found": 40,
+    "fixes_shown": 15,
+    "fixes_hidden_because_of_minimum_stars": 0,
+    "fixes": [
+     {
+      "fix": "Change permissive left-turn phasing to protected/permissive",
+      "results": 9,
+      "best_stars": 5,
+      "cmf_from": 0.858,
+      "cmf_to": 1.61,
+      "effect": "mixed",
+      "legs_in_studies": [
+       "3-leg",
+       "4-leg",
+       "More than 4 legs"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 4270,
+        "cmf": 0.862,
+        "stars": 5,
+        "state": "notusa,NC",
+        "year": 2011
+       },
+       {
+        "cmf_id": 4470,
+        "cmf": 0.862,
+        "stars": 4,
+        "state": "notusa,NC",
+        "year": 2012
+       },
+       {
+        "cmf_id": 4474,
+        "cmf": 0.858,
+        "stars": 4,
+        "state": "notusa",
+        "year": 2012
+       },
+       {
+        "cmf_id": 4486,
+        "cmf": 0.865,
+        "stars": 3,
+        "state": "NC",
+        "year": 2012
+       }
+      ]
+     },
+     {
+      "fix": "Install red-light cameras",
+      "results": 9,
+      "best_stars": 5,
+      "cmf_from": 0.74,
+      "cmf_to": 0.92,
+      "effect": "fewer crashes",
+      "legs_in_studies": [
+       "not stated"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 421,
+        "cmf": 0.84,
+        "stars": 5,
+        "state": null,
+        "year": 2005
+       },
+       {
+        "cmf_id": 5489,
+        "cmf": 0.92,
+        "stars": 3,
+        "state": "No state(s) chosen.",
+        "year": 2013
+       },
+       {
+        "cmf_id": 5491,
+        "cmf": 0.82,
+        "stars": 3,
+        "state": "No state(s) chosen.",
+        "year": 2013
+       },
+       {
+        "cmf_id": 7855,
+        "cmf": 0.76,
+        "stars": 2,
+        "state": "FL",
+        "year": 2014
+       }
+      ]
+     },
+     {
+      "fix": "Install red-light indicator lights",
+      "results": 1,
+      "best_stars": 5,
+      "cmf_from": 0.6,
+      "cmf_to": 0.6,
+      "effect": "fewer crashes",
+      "legs_in_studies": [
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 8822,
+        "cmf": 0.6,
+        "stars": 5,
+        "state": "FL",
+        "year": 2017
+       }
+      ]
+     },
+     {
+      "fix": "Changing left turn phasing from protected-permissive to flashing yellow arrow (FYA)",
+      "results": 14,
+      "best_stars": 4,
+      "cmf_from": 0.52,
+      "cmf_to": 1.34,
+      "effect": "mixed",
+      "legs_in_studies": [
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 11325,
+        "cmf": 0.85,
+        "stars": 4,
+        "state": "AZ",
+        "year": 2023
+       },
+       {
+        "cmf_id": 11328,
+        "cmf": 0.68,
+        "stars": 4,
+        "state": "AZ",
+        "year": 2023
+       },
+       {
+        "cmf_id": 11330,
+        "cmf": 0.69,
+        "stars": 4,
+        "state": "AZ",
+        "year": 2023
+       },
+       {
+        "cmf_id": 11333,
+        "cmf": 0.65,
+        "stars": 4,
+        "state": "AZ",
+        "year": 2023
+       }
+      ]
+     },
+     {
+      "fix": "Install dual left turn lanes (DLTLs)",
+      "results": 12,
+      "best_stars": 4,
+      "cmf_from": 0.393,
+      "cmf_to": 1.027,
+      "effect": "mixed",
+      "legs_in_studies": [
+       "3-leg",
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 11914,
+        "cmf": 0.74,
+        "stars": 4,
+        "state": "NC",
+        "year": 2024
+       },
+       {
+        "cmf_id": 11920,
+        "cmf": 0.831,
+        "stars": 4,
+        "state": "NC",
+        "year": 2024
+       },
+       {
+        "cmf_id": 11926,
+        "cmf": 0.393,
+        "stars": 4,
+        "state": "NC",
+        "year": 2024
+       },
+       {
+        "cmf_id": 11929,
+        "cmf": 0.831,
+        "stars": 4,
+        "state": "NC",
+        "year": 2024
+       }
+      ]
+     },
+     {
+      "fix": "Changing left turn phasing from protected to flashing yellow arrow (FYA)",
+      "results": 9,
+      "best_stars": 4,
+      "cmf_from": 1.052,
+      "cmf_to": 3.696,
+      "effect": "more crashes",
+      "legs_in_studies": [
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 4173,
+        "cmf": 2.242,
+        "stars": 4,
+        "state": "NC,OR,WA",
+        "year": 2011
+       },
+       {
+        "cmf_id": 4497,
+        "cmf": 2.043,
+        "stars": 4,
+        "state": "OR,WA",
+        "year": 2012
+       },
+       {
+        "cmf_id": 4498,
+        "cmf": 2.073,
+        "stars": 4,
+        "state": "OR,WA",
+        "year": 2012
+       },
+       {
+        "cmf_id": 4508,
+        "cmf": 2.683,
+        "stars": 3,
+        "state": "NC",
+        "year": 2012
+       }
+      ]
+     },
+     {
+      "fix": "Left-turn signal strategies",
+      "results": 7,
+      "best_stars": 4,
+      "cmf_from": 0.342,
+      "cmf_to": 1.073,
+      "effect": "mixed",
+      "legs_in_studies": [
+       "3-leg",
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 11247,
+        "cmf": 0.607,
+        "stars": 4,
+        "state": "notusa",
+        "year": 2022
+       },
+       {
+        "cmf_id": 11248,
+        "cmf": 0.342,
+        "stars": 4,
+        "state": "notusa",
+        "year": 2022
+       },
+       {
+        "cmf_id": 11249,
+        "cmf": 0.769,
+        "stars": 4,
+        "state": "notusa",
+        "year": 2022
+       },
+       {
+        "cmf_id": 11250,
+        "cmf": 1.073,
+        "stars": 4,
+        "state": "notusa",
+        "year": 2022
+       }
+      ]
+     },
+     {
+      "fix": "Install red-light cameras at intersections",
+      "results": 4,
+      "best_stars": 4,
+      "cmf_from": 0.74,
+      "cmf_to": 0.87,
+      "effect": "fewer crashes",
+      "legs_in_studies": [
+       "not stated"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 11075,
+        "cmf": 0.76,
+        "stars": 4,
+        "state": "FL",
+        "year": 2016
+       },
+       {
+        "cmf_id": 11079,
+        "cmf": 0.84,
+        "stars": 4,
+        "state": "FL",
+        "year": 2016
+       },
+       {
+        "cmf_id": 11076,
+        "cmf": 0.74,
+        "stars": 3,
+        "state": "FL",
+        "year": 2016
+       },
+       {
+        "cmf_id": 11080,
+        "cmf": 0.87,
+        "stars": 3,
+        "state": "FL",
+        "year": 2016
+       }
+      ]
+     },
+     {
+      "fix": "Left-turn signal phasing",
+      "results": 4,
+      "best_stars": 4,
+      "cmf_from": 0.505,
+      "cmf_to": 1.416,
+      "effect": "mixed",
+      "legs_in_studies": [
+       "not stated"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 12091,
+        "cmf": 1.416,
+        "stars": 4,
+        "state": "UT",
+        "year": 2025
+       },
+       {
+        "cmf_id": 12093,
+        "cmf": 1.288,
+        "stars": 4,
+        "state": "UT",
+        "year": 2025
+       },
+       {
+        "cmf_id": 12094,
+        "cmf": 0.733,
+        "stars": 4,
+        "state": "UT",
+        "year": 2025
+       },
+       {
+        "cmf_id": 12095,
+        "cmf": 0.505,
+        "stars": 3,
+        "state": "UT",
+        "year": 2025
+       }
+      ]
+     },
+     {
+      "fix": "Changing left turn phasing on more than one approach from permissive to protected-permissive",
+      "results": 3,
+      "best_stars": 4,
+      "cmf_from": 0.762,
+      "cmf_to": 0.834,
+      "effect": "fewer crashes",
+      "legs_in_studies": [
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 4170,
+        "cmf": 0.787,
+        "stars": 4,
+        "state": "notusa,NC",
+        "year": 2011
+       },
+       {
+        "cmf_id": 4482,
+        "cmf": 0.762,
+        "stars": 4,
+        "state": "notusa",
+        "year": 2012
+       },
+       {
+        "cmf_id": 4494,
+        "cmf": 0.834,
+        "stars": 3,
+        "state": "NC",
+        "year": 2012
+       }
+      ]
+     },
+     {
+      "fix": "Changing left turn phasing on one approach from permissive to protected-permissive",
+      "results": 3,
+      "best_stars": 4,
+      "cmf_from": 0.919,
+      "cmf_to": 0.928,
+      "effect": "fewer crashes",
+      "legs_in_studies": [
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 4166,
+        "cmf": 0.925,
+        "stars": 4,
+        "state": "notusa,NC",
+        "year": 2011
+       },
+       {
+        "cmf_id": 4478,
+        "cmf": 0.919,
+        "stars": 3,
+        "state": "notusa",
+        "year": 2012
+       },
+       {
+        "cmf_id": 4490,
+        "cmf": 0.928,
+        "stars": 3,
+        "state": "NC",
+        "year": 2012
+       }
+      ]
+     },
+     {
+      "fix": "Presence of driveway on an intersection approach corner",
+      "results": 2,
+      "best_stars": 4,
+      "cmf_from": 1.0,
+      "cmf_to": 1.01,
+      "effect": "more crashes",
+      "legs_in_studies": [
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 9754,
+        "cmf": 1.0,
+        "stars": 4,
+        "state": "CA,NC",
+        "year": 2018
+       },
+       {
+        "cmf_id": 9755,
+        "cmf": 1.01,
+        "stars": 4,
+        "state": "CA,NC",
+        "year": 2018
+       }
+      ]
+     },
+     {
+      "fix": "Presence of driveway on an intersection receiving corner",
+      "results": 2,
+      "best_stars": 4,
+      "cmf_from": 1.22,
+      "cmf_to": 1.49,
+      "effect": "more crashes",
+      "legs_in_studies": [
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 9756,
+        "cmf": 1.22,
+        "stars": 4,
+        "state": "CA,NC",
+        "year": 2018
+       },
+       {
+        "cmf_id": 9757,
+        "cmf": 1.49,
+        "stars": 4,
+        "state": "CA,NC",
+        "year": 2018
+       }
+      ]
+     },
+     {
+      "fix": "Replace incandescent traffic signal bulbs with light emitting diodes (LEDs)",
+      "results": 2,
+      "best_stars": 4,
+      "cmf_from": 0.959,
+      "cmf_to": 1.091,
+      "effect": "mixed",
+      "legs_in_studies": [
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 4900,
+        "cmf": 1.091,
+        "stars": 4,
+        "state": "NC",
+        "year": 2013
+       },
+       {
+        "cmf_id": 4904,
+        "cmf": 0.959,
+        "stars": 3,
+        "state": "NC",
+        "year": 2013
+       }
+      ]
+     },
+     {
+      "fix": "Changing left turn phasing from at least one permissive approach to flashing yellow arrow (FYA)",
+      "results": 1,
+      "best_stars": 4,
+      "cmf_from": 0.635,
+      "cmf_to": 0.635,
+      "effect": "fewer crashes",
+      "legs_in_studies": [
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 4175,
+        "cmf": 0.635,
+        "stars": 4,
+        "state": "NC,OR,WA",
+        "year": 2011
+       }
+      ]
+     }
+    ],
+    "hint": "The list shows at most 15 fixes. Use 'words' to see others, for example 'protected' or 'pedestrian'. For an unusual place, the only studies that fit can have few stars."
+   },
+   "seconds": 2.0,
+   "input_tokens": 3168,
+   "output_tokens": 94,
+   "cached_tokens": 2801
+  },
+  {
+   "step": 5,
+   "tool": "search_fixes",
+   "arguments": {
+    "crash_type": "Rear end",
+    "words": null,
+    "legs": "4-leg",
+    "minimum_stars": 1
+   },
+   "result": {
+    "crash_type": "Rear end",
+    "words": null,
+    "legs": "4-leg",
+    "fixes_found": 58,
+    "fixes_shown": 15,
+    "fixes_hidden_because_of_minimum_stars": 0,
+    "fixes": [
+     {
+      "fix": "Install red-light cameras",
+      "results": 22,
+      "best_stars": 5,
+      "cmf_from": 0.86,
+      "cmf_to": 2.69,
+      "effect": "mixed",
+      "legs_in_studies": [
+       "3-leg",
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 422,
+        "cmf": 1.15,
+        "stars": 5,
+        "state": null,
+        "year": 2005
+       },
+       {
+        "cmf_id": 423,
+        "cmf": 1.24,
+        "stars": 5,
+        "state": null,
+        "year": 2005
+       },
+       {
+        "cmf_id": 6879,
+        "cmf": 1.077,
+        "stars": 5,
+        "state": "notusa",
+        "year": 2015
+       },
+       {
+        "cmf_id": 8495,
+        "cmf": 1.37,
+        "stars": 4,
+        "state": "TX",
+        "year": 2013
+       }
+      ]
+     },
+     {
+      "fix": "Convert a conventional signalized intersection to a continuous flow intersection (CFI)",
+      "results": 12,
+      "best_stars": 5,
+      "cmf_from": 0.458,
+      "cmf_to": 1.279,
+      "effect": "mixed",
+      "legs_in_studies": [
+       "3-leg",
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 11588,
+        "cmf": 0.868,
+        "stars": 5,
+        "state": "CO, GA, MS, OH, TX, UT",
+        "year": 2022
+       },
+       {
+        "cmf_id": 11593,
+        "cmf": 0.633,
+        "stars": 4,
+        "state": "CO, GA, MS, OH, TX, UT",
+        "year": 2022
+       },
+       {
+        "cmf_id": 11598,
+        "cmf": 1.24,
+        "stars": 4,
+        "state": "CO, GA, MS, OH, TX, UT",
+        "year": 2022
+       },
+       {
+        "cmf_id": 11603,
+        "cmf": 0.66,
+        "stars": 4,
+        "state": "CO, GA, MS, OH, TX, UT",
+        "year": 2022
+       }
+      ]
+     },
+     {
+      "fix": "Change permissive left-turn phasing to protected/permissive",
+      "results": 9,
+      "best_stars": 5,
+      "cmf_from": 0.67,
+      "cmf_to": 1.32,
+      "effect": "mixed",
+      "legs_in_studies": [
+       "3-leg",
+       "4-leg",
+       "More than 4 legs"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 4271,
+        "cmf": 1.075,
+        "stars": 5,
+        "state": "notusa,NC",
+        "year": 2011
+       },
+       {
+        "cmf_id": 4471,
+        "cmf": 1.075,
+        "stars": 4,
+        "state": "notusa,NC",
+        "year": 2012
+       },
+       {
+        "cmf_id": 4475,
+        "cmf": 1.063,
+        "stars": 4,
+        "state": "notusa",
+        "year": 2012
+       },
+       {
+        "cmf_id": 4487,
+        "cmf": 1.236,
+        "stars": 3,
+        "state": "NC",
+        "year": 2012
+       }
+      ]
+     },
+     {
+      "fix": "Changing left turn phasing on one approach from permissive to protected-permissive",
+      "results": 3,
+      "best_stars": 5,
+      "cmf_from": 1.091,
+      "cmf_to": 1.128,
+      "effect": "more crashes",
+      "legs_in_studies": [
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 4167,
+        "cmf": 1.094,
+        "stars": 5,
+        "state": "notusa,NC",
+        "year": 2011
+       },
+       {
+        "cmf_id": 4479,
+        "cmf": 1.091,
+        "stars": 4,
+        "state": "notusa",
+        "year": 2012
+       },
+       {
+        "cmf_id": 4491,
+        "cmf": 1.128,
+        "stars": 3,
+        "state": "NC",
+        "year": 2012
+       }
+      ]
+     },
+     {
+      "fix": "Convert intersection to median U-turn (MUT) intersection",
+      "results": 2,
+      "best_stars": 5,
+      "cmf_from": 0.516,
+      "cmf_to": 0.526,
+      "effect": "fewer crashes",
+      "legs_in_studies": [
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 10859,
+        "cmf": 0.526,
+        "stars": 5,
+        "state": "MI,NC,OH",
+        "year": 2020
+       },
+       {
+        "cmf_id": 10873,
+        "cmf": 0.516,
+        "stars": 5,
+        "state": "MI,NC,OH",
+        "year": 2020
+       }
+      ]
+     },
+     {
+      "fix": "Presence of driveway on an intersection approach corner",
+      "results": 2,
+      "best_stars": 5,
+      "cmf_from": 0.63,
+      "cmf_to": 0.79,
+      "effect": "fewer crashes",
+      "legs_in_studies": [
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 9742,
+        "cmf": 0.79,
+        "stars": 5,
+        "state": "CA,NC",
+        "year": 2018
+       },
+       {
+        "cmf_id": 9743,
+        "cmf": 0.63,
+        "stars": 5,
+        "state": "CA,NC",
+        "year": 2018
+       }
+      ]
+     },
+     {
+      "fix": "Presence of driveway on an intersection receiving corner",
+      "results": 2,
+      "best_stars": 5,
+      "cmf_from": 1.36,
+      "cmf_to": 1.86,
+      "effect": "more crashes",
+      "legs_in_studies": [
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 9744,
+        "cmf": 1.36,
+        "stars": 5,
+        "state": "CA,NC",
+        "year": 2018
+       },
+       {
+        "cmf_id": 9745,
+        "cmf": 1.86,
+        "stars": 5,
+        "state": "CA,NC",
+        "year": 2018
+       }
+      ]
+     },
+     {
+      "fix": "Install pedestrian countdown timer",
+      "results": 1,
+      "best_stars": 5,
+      "cmf_from": 0.92,
+      "cmf_to": 0.92,
+      "effect": "fewer crashes",
+      "legs_in_studies": [
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 8793,
+        "cmf": 0.92,
+        "stars": 5,
+        "state": "FL",
+        "year": 2017
+       }
+      ]
+     },
+     {
+      "fix": "Install adaptive traffic signal control",
+      "results": 16,
+      "best_stars": 4,
+      "cmf_from": 0.56,
+      "cmf_to": 1.171,
+      "effect": "mixed",
+      "legs_in_studies": [
+       "3-leg",
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 10560,
+        "cmf": 0.878,
+        "stars": 4,
+        "state": "FL",
+        "year": 2020
+       },
+       {
+        "cmf_id": 11238,
+        "cmf": 0.878,
+        "stars": 4,
+        "state": "FL",
+        "year": 2022
+       },
+       {
+        "cmf_id": 10618,
+        "cmf": 0.99,
+        "stars": 3,
+        "state": "PA",
+        "year": 2020
+       },
+       {
+        "cmf_id": 10622,
+        "cmf": 0.986,
+        "stars": 3,
+        "state": "PA",
+        "year": 2020
+       }
+      ]
+     },
+     {
+      "fix": "Install red-light cameras at intersections",
+      "results": 12,
+      "best_stars": 4,
+      "cmf_from": 0.775,
+      "cmf_to": 1.734,
+      "effect": "mixed",
+      "legs_in_studies": [
+       "3-leg",
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 11077,
+        "cmf": 1.32,
+        "stars": 4,
+        "state": "FL",
+        "year": 2016
+       },
+       {
+        "cmf_id": 11081,
+        "cmf": 1.17,
+        "stars": 4,
+        "state": "FL",
+        "year": 2016
+       },
+       {
+        "cmf_id": 11106,
+        "cmf": 1.32,
+        "stars": 4,
+        "state": "FL,MO",
+        "year": 2019
+       },
+       {
+        "cmf_id": 11078,
+        "cmf": 1.41,
+        "stars": 3,
+        "state": "FL",
+        "year": 2016
+       }
+      ]
+     },
+     {
+      "fix": "Implement systemic signing and visibility improvements at signalized intersections",
+      "results": 8,
+      "best_stars": 4,
+      "cmf_from": 0.866,
+      "cmf_to": 1.06,
+      "effect": "mixed",
+      "legs_in_studies": [
+       "3-leg",
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 8924,
+        "cmf": 0.974,
+        "stars": 4,
+        "state": "SC",
+        "year": 2017
+       },
+       {
+        "cmf_id": 8929,
+        "cmf": 0.96,
+        "stars": 3,
+        "state": "SC",
+        "year": 2017
+       },
+       {
+        "cmf_id": 8934,
+        "cmf": 1.06,
+        "stars": 3,
+        "state": "SC",
+        "year": 2017
+       },
+       {
+        "cmf_id": 8944,
+        "cmf": 1.0,
+        "stars": 3,
+        "state": "SC",
+        "year": 2017
+       }
+      ]
+     },
+     {
+      "fix": "Install dual left turn lanes (DLTLs)",
+      "results": 6,
+      "best_stars": 4,
+      "cmf_from": 0.937,
+      "cmf_to": 0.986,
+      "effect": "fewer crashes",
+      "legs_in_studies": [
+       "3-leg",
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 11915,
+        "cmf": 0.974,
+        "stars": 4,
+        "state": "NC",
+        "year": 2024
+       },
+       {
+        "cmf_id": 11921,
+        "cmf": 0.951,
+        "stars": 3,
+        "state": "NC",
+        "year": 2024
+       },
+       {
+        "cmf_id": 11927,
+        "cmf": 0.976,
+        "stars": 3,
+        "state": "NC",
+        "year": 2024
+       },
+       {
+        "cmf_id": 11886,
+        "cmf": 0.986,
+        "stars": 2,
+        "state": "NC",
+        "year": 2024
+       }
+      ]
+     },
+     {
+      "fix": "Install intersection safety devices",
+      "results": 5,
+      "best_stars": 4,
+      "cmf_from": 0.864,
+      "cmf_to": 0.997,
+      "effect": "fewer crashes",
+      "legs_in_studies": [
+       "3-leg",
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 11086,
+        "cmf": 0.893,
+        "stars": 4,
+        "state": "AB",
+        "year": 2016
+       },
+       {
+        "cmf_id": 11091,
+        "cmf": 0.864,
+        "stars": 4,
+        "state": "AB",
+        "year": 2016
+       },
+       {
+        "cmf_id": 11096,
+        "cmf": 0.997,
+        "stars": 3,
+        "state": "AB",
+        "year": 2016
+       },
+       {
+        "cmf_id": 11101,
+        "cmf": 0.964,
+        "stars": 3,
+        "state": "AB",
+        "year": 2016
+       }
+      ]
+     },
+     {
+      "fix": "Changing left turn phasing from protected-permissive to flashing yellow arrow (FYA)",
+      "results": 4,
+      "best_stars": 4,
+      "cmf_from": 0.4,
+      "cmf_to": 1.344,
+      "effect": "mixed",
+      "legs_in_studies": [
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 11338,
+        "cmf": 0.4,
+        "stars": 4,
+        "state": "AZ",
+        "year": 2023
+       },
+       {
+        "cmf_id": 4517,
+        "cmf": 1.344,
+        "stars": 3,
+        "state": "NC",
+        "year": 2012
+       },
+       {
+        "cmf_id": 10903,
+        "cmf": 0.868,
+        "stars": 1,
+        "state": "MN",
+        "year": 2020
+       },
+       {
+        "cmf_id": 10910,
+        "cmf": 0.907,
+        "stars": 1,
+        "state": "MN",
+        "year": 2020
+       }
+      ]
+     },
+     {
+      "fix": "Install high friction surface treatment (HFST) at Intersection",
+      "results": 4,
+      "best_stars": 4,
+      "cmf_from": 0.347,
+      "cmf_to": 0.44,
+      "effect": "fewer crashes",
+      "legs_in_studies": [
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 12145,
+        "cmf": 0.411,
+        "stars": 4,
+        "state": "BC",
+        "year": 2025
+       },
+       {
+        "cmf_id": 12146,
+        "cmf": 0.363,
+        "stars": 4,
+        "state": "BC",
+        "year": 2025
+       },
+       {
+        "cmf_id": 12148,
+        "cmf": 0.44,
+        "stars": 4,
+        "state": "BC",
+        "year": 2025
+       },
+       {
+        "cmf_id": 12149,
+        "cmf": 0.347,
+        "stars": 4,
+        "state": "BC",
+        "year": 2025
+       }
+      ]
+     }
+    ],
+    "hint": "The list shows at most 15 fixes. Use 'words' to see others, for example 'protected' or 'pedestrian'. For an unusual place, the only studies that fit can have few stars."
+   },
+   "seconds": 1.9,
+   "input_tokens": 6233,
+   "output_tokens": 50,
+   "cached_tokens": 3042
+  },
+  {
+   "step": 6,
+   "tool": "read_study",
+   "arguments": {
+    "cmf_id": 4270
+   },
+   "result": {
+    "cmf_id": 4270,
+    "fix": "Change permissive left-turn phasing to protected/permissive",
+    "description": "Treatment group includes intersections where signal phases were changed from permissive to protected/permissive.",
+    "cmf_published": 0.862,
+    "comparison_change": null,
+    "cmf": 0.862,
+    "std_error": 0.05,
+    "stars": 5,
+    "crash_type": "Left turn",
+    "severity": "All",
+    "prior_condition": "Permissive phasting",
+    "control": "Signalized",
+    "legs": "4-leg",
+    "area": "Urban",
+    "city": null,
+    "state": "notusa,NC",
+    "method": "Before/after using empirical Bayes or full Bayes",
+    "study": "Evaluation of Safety Strategies at Signalized Intersections",
+    "study_year": 2011,
+    "comments": "Average major and minor road volumes are computed based on weighted average in NC and Toronto. AADT applies to all sites.Assumed 2 crashes per site in both the before and after periods to estimate sample size."
+   },
+   "seconds": 2.2,
+   "input_tokens": 9423,
+   "output_tokens": 160,
+   "cached_tokens": 6107
+  },
+  {
+   "step": 7,
+   "tool": "check_fit",
+   "arguments": {
+    "cmf_id": 4270,
+    "latitude": 41.946164,
+    "longitude": -87.747215,
+    "crash_type": "Left turn",
+    "radius_m": 60
+   },
+   "result": {
+    "cmf_id": 4270,
+    "fix": "Change permissive left-turn phasing to protected/permissive",
+    "checks": {
+     "crash_type": "fits",
+     "traffic_control": "fits",
+     "number_of_legs": "fits",
+     "city_area": "fits",
+     "effect": "fewer crashes"
+    },
+    "legs_here": "4-leg",
+    "legs_agreement_percent": 96,
+    "legs_in_study": [
+     "4-leg"
+    ],
+    "stars": 5,
+    "notes": [],
+    "other_studies_of_the_same_change": {
+     "compared_change": "permissive -> protected/permissive",
+     "results_with_fewer_crashes": 17,
+     "results_without_fewer_crashes": 7,
+     "strongest": [
+      {
+       "cmf_id": 12091,
+       "cmf": 1.416,
+       "stars": 4,
+       "state": "UT",
+       "year": 2025,
+       "signal_before": "permissive",
+       "signal_after": "protected/permissive"
+      },
+      {
+       "cmf_id": 12093,
+       "cmf": 1.288,
+       "stars": 4,
+       "state": "UT",
+       "year": 2025,
+       "signal_before": "permissive",
+       "signal_after": "protected/permissive"
+      }
+     ]
+    },
+    "situation_before_the_change": "Permissive phasting",
+    "situation_here": "NOT IN OUR DATA. Ask the engineer, or state it as a condition.",
+    "verdict": "possible, if the situation before the change is the same here"
+   },
+   "seconds": 1.5,
+   "input_tokens": 9829,
+   "output_tokens": 48,
+   "cached_tokens": 9297
+  },
+  {
+   "step": 8,
+   "tool": "read_study",
+   "arguments": {
+    "cmf_id": 12091
+   },
+   "result": {
+    "cmf_id": 12091,
+    "fix": "Left-turn signal phasing",
+    "description": null,
+    "cmf_published": 1.416,
+    "comparison_change": null,
+    "cmf": 1.416,
+    "std_error": 0.108,
+    "stars": 4,
+    "crash_type": "Left turn",
+    "severity": "All",
+    "prior_condition": "Both-roadway permissive left-turn phasing",
+    "control": "Signalized",
+    "legs": null,
+    "area": null,
+    "city": null,
+    "state": "UT",
+    "method": null,
+    "study": "Evaluating the Safety Performance of Left-Turn Signal Phasing: A Roadway-Level Case Study in Utah",
+    "study_year": 2025,
+    "comments": "This CMF is for a conversion from both-roadway permissive to one-roadway permissive-protected left-turn signal phasing for left-turn crashes."
+   },
+   "seconds": 1.5,
+   "input_tokens": 10210,
+   "output_tokens": 43,
+   "cached_tokens": 9703
+  },
+  {
+   "step": 9,
+   "tool": "read_study",
+   "arguments": {
+    "cmf_id": 12093
+   },
+   "result": {
+    "cmf_id": 12093,
+    "fix": "Left-turn signal phasing",
+    "description": null,
+    "cmf_published": 1.288,
+    "comparison_change": null,
+    "cmf": 1.288,
+    "std_error": 0.103,
+    "stars": 4,
+    "crash_type": "Left turn",
+    "severity": "All",
+    "prior_condition": "One-roadway permissive-protected left-turn phasing",
+    "control": "Signalized",
+    "legs": "No values chosen.",
+    "area": null,
+    "city": null,
+    "state": "UT",
+    "method": null,
+    "study": "Evaluating the Safety Performance of Left-Turn Signal Phasing: A Roadway-Level Case Study in Utah",
+    "study_year": 2025,
+    "comments": "This CMF is for a conversion from One-roadway permissive-protected to both-roadway permissive-protected left-turn signal phasing for left-turn crashes."
+   },
+   "seconds": 1.6,
+   "input_tokens": 10463,
+   "output_tokens": 22,
+   "cached_tokens": 10084
+  },
+  {
+   "step": 10,
+   "tool": "estimate_benefit",
+   "arguments": {
+    "cmf_id": 4270,
+    "latitude": 41.946164,
+    "longitude": -87.747215,
+    "crash_type": "Left turn",
+    "radius_m": 60
+   },
+   "result": {
+    "cmf_id": 4270,
+    "crash_type": "Left turn",
+    "crashes_per_year_now": 10.8,
+    "cmf": 0.862,
+    "avoided_per_year": 1.5,
+    "avoided_low": 0.4,
+    "avoided_high": 2.6,
+    "notes": [],
+    "caution": "This place has unusually many crashes, and such places often have fewer crashes later without any change. So the real benefit is probably smaller."
+   },
+   "seconds": 2.6,
+   "input_tokens": 10702,
+   "output_tokens": 176,
+   "cached_tokens": 10337
+  },
+  {
+   "step": 11,
+   "tool": "ask_engineer",
+   "arguments": {
+    "question": "What left-turn signal phasing is currently used on each Cicero Avenue and Addison Street approach: permissive, protected/permissive, or protected-only?",
+    "reason": "The candidate fix is supported only if an approach now has permissive left-turn phasing; the crash data does not report current phasing."
+   },
+   "result": {
+    "answer": "I know only this: left turns are protected/permissive on every approach. Drivers first get a green arrow. After that, they can also turn on the round green light when they find a gap."
+   },
+   "seconds": 1.7,
+   "input_tokens": 10999,
+   "output_tokens": 80,
+   "cached_tokens": 10576
+  },
+  {
+   "step": 12,
+   "tool": "search_fixes",
+   "arguments": {
+    "crash_type": "Left turn",
+    "words": "protected",
+    "legs": "4-leg",
+    "minimum_stars": 1
+   },
+   "result": {
+    "crash_type": "Left turn",
+    "words": "protected",
+    "legs": "4-leg",
+    "fixes_found": 16,
+    "fixes_shown": 15,
+    "fixes_hidden_because_of_minimum_stars": 0,
+    "fixes": [
+     {
+      "fix": "Change permissive left-turn phasing to protected/permissive",
+      "results": 9,
+      "best_stars": 5,
+      "cmf_from": 0.858,
+      "cmf_to": 1.61,
+      "effect": "mixed",
+      "legs_in_studies": [
+       "3-leg",
+       "4-leg",
+       "More than 4 legs"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 4270,
+        "cmf": 0.862,
+        "stars": 5,
+        "state": "notusa,NC",
+        "year": 2011
+       },
+       {
+        "cmf_id": 4470,
+        "cmf": 0.862,
+        "stars": 4,
+        "state": "notusa,NC",
+        "year": 2012
+       },
+       {
+        "cmf_id": 4474,
+        "cmf": 0.858,
+        "stars": 4,
+        "state": "notusa",
+        "year": 2012
+       },
+       {
+        "cmf_id": 4486,
+        "cmf": 0.865,
+        "stars": 3,
+        "state": "NC",
+        "year": 2012
+       }
+      ]
+     },
+     {
+      "fix": "Changing left turn phasing from protected-permissive to flashing yellow arrow (FYA)",
+      "results": 14,
+      "best_stars": 4,
+      "cmf_from": 0.52,
+      "cmf_to": 1.34,
+      "effect": "mixed",
+      "legs_in_studies": [
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 11325,
+        "cmf": 0.85,
+        "stars": 4,
+        "state": "AZ",
+        "year": 2023
+       },
+       {
+        "cmf_id": 11328,
+        "cmf": 0.68,
+        "stars": 4,
+        "state": "AZ",
+        "year": 2023
+       },
+       {
+        "cmf_id": 11330,
+        "cmf": 0.69,
+        "stars": 4,
+        "state": "AZ",
+        "year": 2023
+       },
+       {
+        "cmf_id": 11333,
+        "cmf": 0.65,
+        "stars": 4,
+        "state": "AZ",
+        "year": 2023
+       }
+      ]
+     },
+     {
+      "fix": "Changing left turn phasing from protected to flashing yellow arrow (FYA)",
+      "results": 9,
+      "best_stars": 4,
+      "cmf_from": 1.052,
+      "cmf_to": 3.696,
+      "effect": "more crashes",
+      "legs_in_studies": [
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 4173,
+        "cmf": 2.242,
+        "stars": 4,
+        "state": "NC,OR,WA",
+        "year": 2011
+       },
+       {
+        "cmf_id": 4497,
+        "cmf": 2.043,
+        "stars": 4,
+        "state": "OR,WA",
+        "year": 2012
+       },
+       {
+        "cmf_id": 4498,
+        "cmf": 2.073,
+        "stars": 4,
+        "state": "OR,WA",
+        "year": 2012
+       },
+       {
+        "cmf_id": 4508,
+        "cmf": 2.683,
+        "stars": 3,
+        "state": "NC",
+        "year": 2012
+       }
+      ]
+     },
+     {
+      "fix": "Changing left turn phasing on more than one approach from permissive to protected-permissive",
+      "results": 3,
+      "best_stars": 4,
+      "cmf_from": 0.762,
+      "cmf_to": 0.834,
+      "effect": "fewer crashes",
+      "legs_in_studies": [
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 4170,
+        "cmf": 0.787,
+        "stars": 4,
+        "state": "notusa,NC",
+        "year": 2011
+       },
+       {
+        "cmf_id": 4482,
+        "cmf": 0.762,
+        "stars": 4,
+        "state": "notusa",
+        "year": 2012
+       },
+       {
+        "cmf_id": 4494,
+        "cmf": 0.834,
+        "stars": 3,
+        "state": "NC",
+        "year": 2012
+       }
+      ]
+     },
+     {
+      "fix": "Changing left turn phasing on one approach from permissive to protected-permissive",
+      "results": 3,
+      "best_stars": 4,
+      "cmf_from": 0.919,
+      "cmf_to": 0.928,
+      "effect": "fewer crashes",
+      "legs_in_studies": [
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 4166,
+        "cmf": 0.925,
+        "stars": 4,
+        "state": "notusa,NC",
+        "year": 2011
+       },
+       {
+        "cmf_id": 4478,
+        "cmf": 0.919,
+        "stars": 3,
+        "state": "notusa",
+        "year": 2012
+       },
+       {
+        "cmf_id": 4490,
+        "cmf": 0.928,
+        "stars": 3,
+        "state": "NC",
+        "year": 2012
+       }
+      ]
+     },
+     {
+      "fix": "Left-turn signal phasing",
+      "results": 3,
+      "best_stars": 4,
+      "cmf_from": 0.505,
+      "cmf_to": 1.288,
+      "effect": "mixed",
+      "legs_in_studies": [
+       "not stated"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 12093,
+        "cmf": 1.288,
+        "stars": 4,
+        "state": "UT",
+        "year": 2025
+       },
+       {
+        "cmf_id": 12094,
+        "cmf": 0.733,
+        "stars": 4,
+        "state": "UT",
+        "year": 2025
+       },
+       {
+        "cmf_id": 12095,
+        "cmf": 0.505,
+        "stars": 3,
+        "state": "UT",
+        "year": 2025
+       }
+      ]
+     },
+     {
+      "fix": "Protected/permissive to protected-only left turn phasing",
+      "results": 6,
+      "best_stars": 3,
+      "cmf_from": 0.239,
+      "cmf_to": 1.096,
+      "effect": "mixed",
+      "legs_in_studies": [
+       "3-leg",
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 10748,
+        "cmf": 0.66,
+        "stars": 3,
+        "state": "LA",
+        "year": 2021
+       },
+       {
+        "cmf_id": 11162,
+        "cmf": 0.334,
+        "stars": 3,
+        "state": "LA",
+        "year": 2022
+       },
+       {
+        "cmf_id": 11163,
+        "cmf": 0.239,
+        "stars": 3,
+        "state": "LA",
+        "year": 2022
+       },
+       {
+        "cmf_id": 11164,
+        "cmf": 0.452,
+        "stars": 3,
+        "state": "LA",
+        "year": 2022
+       }
+      ]
+     },
+     {
+      "fix": "Change from protected only to flashing yellow arrow protected/permissive left turn",
+      "results": 3,
+      "best_stars": 3,
+      "cmf_from": 3.428,
+      "cmf_to": 4.778,
+      "effect": "more crashes",
+      "legs_in_studies": [
+       "3-leg",
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 9401,
+        "cmf": 3.428,
+        "stars": 3,
+        "state": "UT",
+        "year": 2018
+       },
+       {
+        "cmf_id": 7688,
+        "cmf": 3.684,
+        "stars": 2,
+        "state": "NC",
+        "year": 2015
+       },
+       {
+        "cmf_id": 7689,
+        "cmf": 4.778,
+        "stars": 2,
+        "state": "NC",
+        "year": 2015
+       }
+      ]
+     },
+     {
+      "fix": "Change from 5-section \"doghouse\" protected/permissive left turn to flashing red arrow protected/permissive left turn",
+      "results": 2,
+      "best_stars": 3,
+      "cmf_from": 0.53,
+      "cmf_to": 0.63,
+      "effect": "fewer crashes",
+      "legs_in_studies": [
+       "3-leg",
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 10028,
+        "cmf": 0.53,
+        "stars": 3,
+        "state": "MD",
+        "year": 2019
+       },
+       {
+        "cmf_id": 10029,
+        "cmf": 0.63,
+        "stars": 3,
+        "state": "MD",
+        "year": 2019
+       }
+      ]
+     },
+     {
+      "fix": "Change from 5-section \"doghouse\" protected/permissive left turn to flashing yellow arrow protected/permissive left turn",
+      "results": 2,
+      "best_stars": 3,
+      "cmf_from": 0.747,
+      "cmf_to": 0.838,
+      "effect": "fewer crashes",
+      "legs_in_studies": [
+       "3-leg",
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 7696,
+        "cmf": 0.838,
+        "stars": 3,
+        "state": "NC",
+        "year": 2015
+       },
+       {
+        "cmf_id": 7697,
+        "cmf": 0.747,
+        "stars": 3,
+        "state": "NC",
+        "year": 2015
+       }
+      ]
+     },
+     {
+      "fix": "Change from permissive only to flashing yellow arrow protected/permissive left turn",
+      "results": 2,
+      "best_stars": 3,
+      "cmf_from": 0.592,
+      "cmf_to": 0.598,
+      "effect": "fewer crashes",
+      "legs_in_studies": [
+       "3-leg",
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 7684,
+        "cmf": 0.598,
+        "stars": 3,
+        "state": "NC",
+        "year": 2015
+       },
+       {
+        "cmf_id": 7685,
+        "cmf": 0.592,
+        "stars": 2,
+        "state": "NC",
+        "year": 2015
+       }
+      ]
+     },
+     {
+      "fix": "Changing left turn phasing from permissive on one leg and protected-permissive on another leg to flashing yellow arrow (FYA)",
+      "results": 2,
+      "best_stars": 3,
+      "cmf_from": 0.586,
+      "cmf_to": 0.638,
+      "effect": "fewer crashes",
+      "legs_in_studies": [
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 4513,
+        "cmf": 0.638,
+        "stars": 3,
+        "state": "NC",
+        "year": 2012
+       },
+       {
+        "cmf_id": 4514,
+        "cmf": 0.586,
+        "stars": 3,
+        "state": "NC",
+        "year": 2012
+       }
+      ]
+     },
+     {
+      "fix": "Change from protected only to flashing yellow arrow protected/permissive left turn with time of day operation",
+      "results": 2,
+      "best_stars": 2,
+      "cmf_from": 2.371,
+      "cmf_to": 2.732,
+      "effect": "more crashes",
+      "legs_in_studies": [
+       "4-leg"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 7692,
+        "cmf": 2.732,
+        "stars": 2,
+        "state": "NC",
+        "year": 2015
+       },
+       {
+        "cmf_id": 7693,
+        "cmf": 2.371,
+        "stars": 2,
+        "state": "NC",
+        "year": 2015
+       }
+      ]
+     },
+     {
+      "fix": "Change permissive left-turn phasing to protected only",
+      "results": 2,
+      "best_stars": 2,
+      "cmf_from": 0.359,
+      "cmf_to": 0.698,
+      "effect": "fewer crashes",
+      "legs_in_studies": [
+       "3-leg",
+       "4-leg",
+       "More than 4 legs"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 4149,
+        "cmf": 0.698,
+        "stars": 2,
+        "state": "NY",
+        "year": 2012
+       },
+       {
+        "cmf_id": 4157,
+        "cmf": 0.359,
+        "stars": 2,
+        "state": "NY",
+        "year": 2012
+       }
+      ]
+     },
+     {
+      "fix": "Change permissive left-turn phasing to protected only or protected/permissive",
+      "results": 2,
+      "best_stars": 2,
+      "cmf_from": 0.984,
+      "cmf_to": 1.094,
+      "effect": "mixed",
+      "legs_in_studies": [
+       "3-leg",
+       "4-leg",
+       "More than 4 legs"
+      ],
+      "best_studies": [
+       {
+        "cmf_id": 4147,
+        "cmf": 0.984,
+        "stars": 2,
+        "state": "NY",
+        "year": 2012
+       },
+       {
+        "cmf_id": 4155,
+        "cmf": 1.094,
+        "stars": 2,
+        "state": "NY",
+        "year": 2012
+       }
+      ]
+     }
+    ],
+    "hint": "The list shows at most 15 fixes. Use 'words' to see others, for example 'protected' or 'pedestrian'. For an unusual place, the only studies that fit can have few stars."
+   },
+   "seconds": 2.7,
+   "input_tokens": 11137,
+   "output_tokens": 88,
+   "cached_tokens": 10873
+  },
+  {
+   "step": 13,
+   "tool": "read_study",
+   "arguments": {
+    "cmf_id": 10748
+   },
+   "result": {
+    "cmf_id": 10748,
+    "fix": "Protected/permissive to protected-only left turn phasing",
+    "description": null,
+    "cmf_published": 0.66,
+    "comparison_change": null,
+    "cmf": 0.66,
+    "std_error": 0.07,
+    "stars": 3,
+    "crash_type": "Left turn",
+    "severity": "All",
+    "prior_condition": "Protected/permitted left turn",
+    "control": "Signalized",
+    "legs": "4-leg",
+    "area": "Urban",
+    "city": null,
+    "state": "LA",
+    "method": null,
+    "study": "Safety Effectiveness of Protected Only over Permitted/Protected Left Turn Phasing in Louisiana",
+    "study_year": 2021,
+    "comments": "Total AADT for the intersection ranged from 4,946 veh/day to 88,264 veh/day with an average of 37,570 veh/day."
+   },
+   "seconds": 1.6,
+   "input_tokens": 14147,
+   "output_tokens": 52,
+   "cached_tokens": 11011
+  },
+  {
+   "step": 14,
+   "tool": "check_fit",
+   "arguments": {
+    "cmf_id": 10748,
+    "latitude": 41.946164,
+    "longitude": -87.747215,
+    "crash_type": "Left turn",
+    "radius_m": 60
+   },
+   "result": {
+    "cmf_id": 10748,
+    "fix": "Protected/permissive to protected-only left turn phasing",
+    "checks": {
+     "crash_type": "fits",
+     "traffic_control": "fits",
+     "number_of_legs": "fits",
+     "city_area": "fits",
+     "effect": "fewer crashes"
+    },
+    "legs_here": "4-leg",
+    "legs_agreement_percent": 96,
+    "legs_in_study": [
+     "4-leg"
+    ],
+    "stars": 3,
+    "notes": [],
+    "other_studies_of_the_same_change": {
+     "compared_change": "protected/permissive -> protected",
+     "results_with_fewer_crashes": 7,
+     "results_without_fewer_crashes": 1,
+     "strongest": [
+      {
+       "cmf_id": 10750,
+       "cmf": 1.096,
+       "stars": 2,
+       "state": "LA",
+       "year": 2021,
+       "signal_before": "protected/permissive",
+       "signal_after": "protected"
+      }
+     ]
+    },
+    "situation_before_the_change": "Protected/permitted left turn",
+    "situation_here": "NOT IN OUR DATA. Ask the engineer, or state it as a condition.",
+    "verdict": "possible, if the situation before the change is the same here"
+   },
+   "seconds": 1.9,
+   "input_tokens": 14411,
+   "output_tokens": 48,
+   "cached_tokens": 14021
+  },
+  {
+   "step": 15,
+   "tool": "read_study",
+   "arguments": {
+    "cmf_id": 10750
+   },
+   "result": {
+    "cmf_id": 10750,
+    "fix": "Protected/permissive to protected-only left turn phasing",
+    "description": null,
+    "cmf_published": 1.096,
+    "comparison_change": null,
+    "cmf": 1.096,
+    "std_error": 0.161,
+    "stars": 2,
+    "crash_type": "Left turn",
+    "severity": "O (property damage only)",
+    "prior_condition": "Protected/permitted left turn",
+    "control": "Signalized",
+    "legs": "4-leg",
+    "area": "Urban",
+    "city": null,
+    "state": "LA",
+    "method": null,
+    "study": "Safety Effectiveness of Protected Only over Permitted/Protected Left Turn Phasing in Louisiana",
+    "study_year": 2021,
+    "comments": "Total AADT for the intersection ranged from 4,946 veh/day to 88,264 veh/day with an average of 37,570 veh/day."
+   },
+   "seconds": 2.5,
+   "input_tokens": 14731,
+   "output_tokens": 139,
+   "cached_tokens": 14285
+  },
+  {
+   "step": 16,
+   "tool": "estimate_benefit",
+   "arguments": {
+    "cmf_id": 10748,
+    "latitude": 41.946164,
+    "longitude": -87.747215,
+    "crash_type": "Left turn",
+    "radius_m": 60
+   },
+   "result": {
+    "cmf_id": 10748,
+    "crash_type": "Left turn",
+    "crashes_per_year_now": 10.8,
+    "cmf": 0.66,
+    "avoided_per_year": 3.7,
+    "avoided_low": 2.2,
+    "avoided_high": 5.2,
+    "notes": [],
+    "caution": "This place has unusually many crashes, and such places often have fewer crashes later without any change. So the real benefit is probably smaller."
+   },
+   "seconds": 1.6,
+   "input_tokens": 15086,
+   "output_tokens": 51,
+   "cached_tokens": 14605
+  },
+  {
+   "step": 17,
+   "tool": "submit_report",
+   "arguments": {
+    "crashes": 240,
+    "main_problem": "Left-turn crashes are the main safety problem to address. There were 54 in about five years, with 21 injured people and 3 killed or seriously injured. They were 22% of crashes, above the 18% typical share at busy signals. Rear-end crashes are also an important excess: 80 crashes, 11 injured people, 2 killed or seriously injured, and a 33% share versus 26% typical.",
+    "likely_reason": "Failing to yield right-of-way was recorded in 31% of left-turn crashes. Causes were undetermined in 44%, so this is a clue, not proof. The engineer reports protected/permissive phasing on every approach, with a permissive turn after the arrow. Removing the permissive part could reduce conflicts with opposing traffic. Confidence in this explanation is medium-low because many reported causes are unknown.",
+    "recommendations": [
+     {
+      "cmf_id": 10748,
+      "only_if": "The engineer's reported protected/permissive left-turn phasing is current on the approaches being treated, and a protected-only phase can be safely and practically operated there.",
+      "avoided_per_year": 3.7,
+      "reason": "This 3-star study examined a protected/permissive-to-protected change at urban, signalized, four-leg intersections, matching the reported signal condition and this intersection type. It found fewer left-turn crashes. The tool estimates 3.7 left-turn crashes avoided per year here, but cautions that the true benefit may be smaller.",
+      "contrary_studies": [
+       10750
+      ],
+      "answer_to_contrary_studies": "Study 10750 found a 9.6% increase, but it was a 2-star result for property-damage-only left-turn crashes. It is a warning that results may vary; the 3-star study 10748 covers all left-turn crash severities and found a reduction.",
+      "facts_from_database": {
+       "fix": "Protected/permissive to protected-only left turn phasing",
+       "cmf": 0.66,
+       "stars": 3,
+       "crash_type": "Left turn",
+       "situation_before": "Protected/permitted left turn",
+       "study": "Safety Effectiveness of Protected Only over Permitted/Protected Left Turn Phasing in Louisiana",
+       "study_year": 2021,
+       "state": "LA",
+       "avoided_low": 2.2,
+       "avoided_high": 5.2,
+       "warnings": [
+        "Contrary study: CMF 10750 (2 stars, LA 2021) found a CMF of 1.096 for the same kind of change."
+       ]
+      }
+     }
+    ],
+    "rejected": [
+     {
+      "cmf_id": 4270,
+      "reason": "This study's before-condition was permissive-only phasing. The engineer reports protected/permissive phasing here, so that treatment does not fit the current condition."
+     }
+    ],
+    "open_questions": [
+     "Can protected-only left-turn phasing be implemented on the approaches with the left-turn crash pattern without unacceptable queues or other operational problems?",
+     "Which left-turn approaches account for these crashes, and do the police records show whether they involved conflicts with opposing traffic?"
+    ],
+    "confidence": "medium"
+   },
+   "result": {
+    "accepted": true,
+    "problems": []
+   },
+   "seconds": 10.4,
+   "input_tokens": 15258,
+   "output_tokens": 1288,
+   "cached_tokens": 14960
+  }
+ ]
+}
