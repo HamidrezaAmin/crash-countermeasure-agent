@@ -21,7 +21,7 @@ An AI agent that looks at an intersection in Chicago, finds the main crash probl
 
 ### 1. Blind rating at 19 intersections (notebook 05)
 
-At 25 new intersections, the agent and a strong rule without AI suggested a fix. At 6 places, both chose the same fix. I rated the other 19 pairs as a transportation engineer. Both suggestions had the same form and a random order, so I did not know which one came from the agent.
+At 25 new intersections, the agent and a strong rule without AI suggested a fix. At 6 places, both chose the same fix. I rated the other 19 pairs myself. I have a degree in civil engineering and study transportation engineering. Both suggestions had the same form and a random order, so I did not know which one came from the agent.
 
 | | Agent | Rule without AI |
 |---|---|---|
@@ -103,6 +103,6 @@ The city updates the crash data every day, so new downloads give slightly differ
 
 ## Who did what
 
-I chose the project, ran every notebook, and rated the advice as a transportation engineer. An AI assistant (Claude) wrote most of the code and the explanations.
+I chose the project, ran every notebook, and rated the advice in the blind comparison. An AI assistant (Claude) wrote most of the code and the explanations.
 
 Hamid R. Amin
