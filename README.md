@@ -101,8 +101,4 @@ Notebooks 03 and 04 were run with an earlier version of the tools. To repeat the
 
 The city updates the crash data every day, so new downloads give slightly different numbers. The results here use data up to December 2026.
 
-## Who did what
 
-I chose the project, ran every notebook, and rated the advice in the blind comparison. An AI assistant (Claude) wrote most of the code and the explanations.
-
-Hamid R. Amin
